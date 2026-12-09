@@ -376,7 +376,7 @@ function gerarHorarios(){
     b.onclick = function(){ escolhido = s; document.querySelectorAll('#horarios .slot').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); atualizarResumo(); };
     box.appendChild(b);
   });
-  document.getElementById('aviso-horario').textContent = 'Os horários são oferecidos conforme a agenda do dia. A reserva só vale após o pagamento identificado.';
+  document.getElementById('aviso-horario').textContent = 'Os horários são indicativos. A reserva só é confirmada pela equipe após o pagamento identificado.';
 }
 function fmtData(d){ return d.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long' }); }
 function fmtHora(d){ return d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }); }
@@ -400,9 +400,22 @@ function copiar(id){
 }
 
 function confirmar(){
-  document.getElementById('msg').textContent = 'Dados registrados para a equipe. Faça o Pix do valor indicado e envie o comprovante pelo WhatsApp oficial para liberar o horário.';
-  var txt = encodeURIComponent('Consulta integrativa online, ' + fmtData(escolhido) + ' às ' + fmtHora(escolhido) + '. Segue o comprovante do Pix de ' + PRECO[MOD] + '. Nome: ' + document.getElementById('nome').value);
-  document.getElementById('msg').innerHTML += ' <a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/' + ZAP + '?text=' + txt + '">Enviar comprovante no WhatsApp</a>';
+  var v = function(id){ return document.getElementById(id).value.trim(); };
+  var linhas = [
+    'Nova solicitação de consulta integrativa online pelo site.',
+    'Modalidade: ' + (MOD === 'consulta' ? 'Consulta Médica Integrativa Online' : 'FastMed Consulting') + ' (' + PRECO[MOD] + ', ' + DUR[MOD] + ' min)',
+    'Horário escolhido: ' + fmtData(escolhido) + ' às ' + fmtHora(escolhido) + ' (sujeito à confirmação da equipe)',
+    'Nome: ' + v('nome'),
+    'CPF: ' + (v('cpf') || 'não informado'),
+    'Nascimento: ' + (v('nasc') || 'não informado'),
+    'WhatsApp: ' + v('zap'),
+    'E-mail: ' + v('email'),
+    'Cidade e estado: ' + v('local'),
+    'Aceitei o termo de teleconsulta.',
+    'Vou enviar o comprovante do Pix nesta conversa.'
+  ];
+  document.getElementById('msg').innerHTML = 'Dados prontos. Abra o WhatsApp oficial para enviar sua solicitação à equipe. O horário só é confirmado depois do Pix identificado.' +
+    ' <a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + ZAP + '?text=' + encodeURIComponent(linhas.join('\n')) + '">Enviar solicitação no WhatsApp</a>';
 }
 
 gerarHorarios();
