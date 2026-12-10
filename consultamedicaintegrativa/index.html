@@ -347,36 +347,48 @@ function escolherMod(m){
   escolhido = null; atualizarResumo(); gerarHorarios();
 }
 
-// Regras: atendimento de segunda a sexta, das 14:00 às 19:00, antecedência mínima de 2 horas,
-// passo igual à duração do atendimento. Sábado e domingo não são oferecidos.
+// Horários reais: o backend lê a agenda do Dr. Couto (seg. a sex., 14:00 às 19:00, antecedência de 2 horas).
+// Se o backend não responder, a página não inventa horários: orienta o contato pelo WhatsApp.
+var API = 'https://script.google.com/macros/s/AKfycbz-kxuAt7RVHNHT0GHBuv2ULD_OkglUXr5tT5YPRReJvTDMuhcd0KhuU_jAT7P2nu3s/exec';
+var escolhidoChave = null;
+
+function chaveParaData(c){ return new Date(c.replace(' ', 'T') + ':00-03:00'); }
+
 function gerarHorarios(){
-  var dur = DUR[MOD], agora = new Date(), minimo = new Date(agora.getTime() + 2*3600*1000);
-  var lista = [];
-  for (var d = 0; d <= 7 && lista.length < 60; d++){
-    var dia = new Date(agora); dia.setDate(agora.getDate() + d);
-    var wd = dia.getDay(); if (wd === 0 || wd === 6) continue;
-    for (var m = 14*60; m + dur <= 19*60; m += dur){
-      var s = new Date(dia); s.setHours(Math.floor(m/60), m%60, 0, 0);
-      if (s >= minimo) lista.push(s);
-    }
-  }
-  var escolhidos = [];
-  if (lista.length) escolhidos.push(lista[0]);
-  for (var i = 0; i < lista.length && escolhidos.length < 2; i++){
-    if (lista[i].toDateString() !== lista[0].toDateString()) { escolhidos.push(lista[i]); break; }
-  }
   var box = document.getElementById('horarios'); box.innerHTML = '';
-  if (!escolhidos.length){
-    document.getElementById('aviso-horario').textContent = 'Não há horários nos próximos dias. Fale com a equipe pelo WhatsApp.';
-    return;
-  }
-  escolhidos.forEach(function(s){
-    var b = document.createElement('button');
-    b.className = 'slot'; b.textContent = fmtData(s) + ' às ' + fmtHora(s);
-    b.onclick = function(){ escolhido = s; document.querySelectorAll('#horarios .slot').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); atualizarResumo(); };
-    box.appendChild(b);
-  });
-  document.getElementById('aviso-horario').textContent = 'Os horários são indicativos. A reserva só é confirmada pela equipe após o pagamento identificado.';
+  escolhido = null; escolhidoChave = null; atualizarResumo();
+  if (MOD !== 'consulta') return;
+  document.getElementById('aviso-horario').textContent = 'Carregando horários da agenda...';
+  fetch(API + '?acao=horarios', { cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!j || !j.ok || !Array.isArray(j.slots)) throw new Error('resposta inválida');
+      var lista = j.slots;
+      var escolhidos = [];
+      if (lista.length) escolhidos.push(lista[0]);
+      for (var i = 1; i < lista.length && escolhidos.length < 2; i++){
+        if (lista[i].chave.slice(0,10) !== lista[0].chave.slice(0,10)) escolhidos.push(lista[i]);
+      }
+      if (!escolhidos.length){
+        document.getElementById('aviso-horario').textContent = 'Não há horários livres nos próximos dias. Fale com a equipe pelo WhatsApp.';
+        return;
+      }
+      escolhidos.forEach(function(sl){
+        var d = chaveParaData(sl.chave);
+        var b = document.createElement('button');
+        b.className = 'slot'; b.textContent = fmtData(d) + ' às ' + fmtHora(d);
+        b.onclick = function(){
+          escolhido = d; escolhidoChave = sl.chave;
+          document.querySelectorAll('#horarios .slot').forEach(function(x){ x.classList.remove('on'); });
+          b.classList.add('on'); atualizarResumo();
+        };
+        box.appendChild(b);
+      });
+      document.getElementById('aviso-horario').textContent = 'Horários da agenda. A reserva só é confirmada pela equipe após o Pix identificado.';
+    })
+    .catch(function(){
+      document.getElementById('aviso-horario').textContent = 'Não consegui carregar os horários agora. Fale com a equipe pelo WhatsApp para marcar.';
+    });
 }
 function fmtData(d){ return d.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long' }); }
 function fmtHora(d){ return d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }); }
@@ -403,10 +415,9 @@ function confirmar(){
   var v = function(id){ return document.getElementById(id).value.trim(); };
   var linhas = [
     'Nova solicitação de consulta integrativa online pelo site.',
-    'Modalidade: ' + (MOD === 'consulta' ? 'Consulta Médica Integrativa Online' : 'FastMed Consulting') + ' (' + PRECO[MOD] + ', ' + DUR[MOD] + ' min)',
+    'Modalidade: Consulta Médica Integrativa Online (' + PRECO.consulta + ', ' + DUR.consulta + ' min)',
     'Horário escolhido: ' + fmtData(escolhido) + ' às ' + fmtHora(escolhido) + ' (sujeito à confirmação da equipe)',
     'Nome: ' + v('nome'),
-    'CPF: ' + (v('cpf') || 'não informado'),
     'Nascimento: ' + (v('nasc') || 'não informado'),
     'WhatsApp: ' + v('zap'),
     'E-mail: ' + v('email'),
@@ -414,8 +425,32 @@ function confirmar(){
     'Aceitei o termo de teleconsulta.',
     'Vou enviar o comprovante do Pix nesta conversa.'
   ];
-  document.getElementById('msg').innerHTML = 'Dados prontos. Abra o WhatsApp oficial para enviar sua solicitação à equipe. O horário só é confirmado depois do Pix identificado.' +
-    ' <a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + ZAP + '?text=' + encodeURIComponent(linhas.join('\n')) + '">Enviar solicitação no WhatsApp</a>';
+  var linkWa = '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + ZAP + '?text=' + encodeURIComponent(linhas.join('\n')) + '">Enviar solicitação no WhatsApp</a>';
+  var btn = document.getElementById('btn-confirmar');
+  btn.disabled = true; btn.textContent = 'Reservando...';
+  var corpo = {
+    acao: 'reservar', modalidade: 'consulta', nome: v('nome'), whatsapp: v('zap'), email: v('email'),
+    cidade: v('local'), nascimento: v('nasc'), slot_inicio: escolhidoChave, aceite: true
+  };
+  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corpo) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (j && j.ok && j.slot_ok){
+        document.getElementById('msg').innerHTML = 'Pré-reserva registrada para ' + fmtData(escolhido) + ' às ' + fmtHora(escolhido) +
+          '. Para garantir o horário, faça o Pix e envie o comprovante pelo WhatsApp oficial. O horário só fica confirmado depois do Pix identificado. ' + linkWa;
+      } else if (j && j.erro === 'indisponivel'){
+        document.getElementById('msg').textContent = 'Esse horário acabou de ser ocupado. Escolha outro horário acima.';
+        gerarHorarios();
+      } else {
+        document.getElementById('msg').innerHTML = 'Não consegui registrar a pré-reserva agora. Envie seus dados pelo WhatsApp oficial. ' + linkWa;
+      }
+    })
+    .catch(function(){
+      document.getElementById('msg').innerHTML = 'Não consegui registrar a pré-reserva agora. Envie seus dados pelo WhatsApp oficial. ' + linkWa;
+    })
+    .finally(function(){
+      btn.textContent = 'Confirmar e seguir para o pagamento'; verificar();
+    });
 }
 
 gerarHorarios();
