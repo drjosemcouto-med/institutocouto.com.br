@@ -143,7 +143,7 @@ function reservar_(b) {
   try {
     // releitura dentro do lock: impede dois visitantes com o mesmo horário
     var ocup = ocupados_(ini, fim);
-    if (conflita_(ini, fim, ocup) || ocup.some(function (o) { return o.titulo.indexOf(CFG.marca) === 0 && o.ini < fim && o.fim > ini; })) {
+    if (conflita_(ini, fim, ocup)) {
       return { ok: false, slot_ok: false, erro: 'indisponivel' };
     }
     var ev = CalendarApp.getDefaultCalendar().createEvent(CFG.marca + ' · ' + nome, ini, fim, { description: desc });
