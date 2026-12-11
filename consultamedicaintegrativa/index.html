@@ -80,8 +80,23 @@ summary{font-weight:700;cursor:pointer;font-size:19px;color:var(--verde)}
 footer{padding:26px 0 90px;font-size:16px;color:#555}
 .oculto{display:none}
 </style>
+<!-- Google Analytics 4 (institutocouto.com.br) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W4V7752PFL"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-W4V7752PFL');
+</script>
+<!-- Meta Pixel (InstitutoCouto-LeadsCapture) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4305174906395718');
+fbq('track', 'PageView');
+</script>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4305174906395718&ev=PageView&noscript=1"/></noscript>
 
 <header>
   <div class="hero">
@@ -436,6 +451,8 @@ function confirmar(){
     .then(function(r){ return r.json(); })
     .then(function(j){
       if (j && j.ok && j.slot_ok){
+        if (typeof fbq === 'function') fbq('track', 'Lead');
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { modalidade: 'consulta' });
         document.getElementById('msg').innerHTML = 'Pré-reserva registrada para ' + fmtData(escolhido) + ' às ' + fmtHora(escolhido) +
           '. Para garantir o horário, faça o Pix e envie o comprovante pelo WhatsApp oficial. O horário só fica confirmado depois do Pix identificado. ' + linkWa;
       } else if (j && j.erro === 'indisponivel'){
