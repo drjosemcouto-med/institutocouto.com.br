@@ -20,7 +20,7 @@
  "config": {
   "whatsapp_oficial": "5512991843887",
   "whatsapp_oficial_exibicao": "(12) 99184-3887",
-  "pix_chave_cnpj": "35000039/0001-93",
+  "pix_chave_cpf": "08616079700",
   "reserva_valor": 300,
   "avaliacao_minutos": 30,
   "divulgar_faixa": true,
@@ -123,9 +123,9 @@
    "Vitaminas injetáveis",
    "Antienvelhecimento"
   ],
-  "pix_titular": "JMCJ Serviços e Soluções em Saúde Ltda.",
+  "pix_titular": "José Manuel Couto Junior",
   "pix_cidade": "SAO JOSE CAMPOS",
-  "pix_nome": "JMCJ SERVICOS SAUDE",
+  "pix_nome": "JOSE MANUEL COUTO JUNIOR",
   "hold_horas": 12
  },
  "estados": [
@@ -1442,8 +1442,8 @@
    "Sigo com estes dois horários disponíveis para você:\n1) {slot1}\n2) {slot2}\nQual fica melhor?"
   ],
   "reserva_regras": [
-   "Ótima escolha: {slot}. Para agendar, é necessário reservar o seu horário, e eu já te explico tudo antes:\n1) alguns dados rápidos, como nome completo, data de nascimento, WhatsApp e e-mail, que eu confirmo com um código;\n2) o aceite do Termo de Atendimento (TCLE), aqui mesmo no chat;\n3) a reserva de horário de R$ {reserva},00 pelo Pix, na chave CNPJ {pix_cnpj}, com o envio do comprovante.\nO horário fica confirmado assim que o Pix é identificado na conta do Instituto. A reserva não é abatida de um eventual procedimento e não é devolvida em caso de falta ou sem aviso de 24 horas; com esse aviso, você pode remarcar uma vez. Podemos seguir?",
-   "Perfeito: {slot}. Para agendar, é necessário reservar o seu horário. Funciona em três passos, e eu te conto tudo agora para não haver surpresa:\n1) alguns dados rápidos, como nome completo, data de nascimento, WhatsApp e e-mail, confirmados por um código;\n2) o aceite do Termo de Atendimento (TCLE), aqui no chat;\n3) a reserva de horário de R$ {reserva},00 pelo Pix, na chave CNPJ {pix_cnpj}, com o envio do comprovante.\nO horário fica confirmado quando o Pix é identificado na conta do Instituto. A reserva não é abatida de um eventual procedimento e não é devolvida em caso de falta ou sem aviso de 24 horas; com esse aviso, dá para remarcar uma vez. Podemos seguir?"
+   "Ótima escolha: {slot}. Para agendar, é necessário reservar o seu horário, e eu já te explico tudo antes:\n1) alguns dados rápidos, como nome completo, data de nascimento, WhatsApp e e-mail, que eu confirmo com um código;\n2) o aceite do Termo de Atendimento (TCLE), aqui mesmo no chat;\n3) a reserva de horário de R$ {reserva},00 pelo Pix, na chave CPF {pix_cpf}, com o envio do comprovante.\nO horário fica confirmado assim que o Pix é identificado na conta do Instituto. A reserva não é abatida de um eventual procedimento e não é devolvida em caso de falta ou sem aviso de 24 horas; com esse aviso, você pode remarcar uma vez. Podemos seguir?",
+   "Perfeito: {slot}. Para agendar, é necessário reservar o seu horário. Funciona em três passos, e eu te conto tudo agora para não haver surpresa:\n1) alguns dados rápidos, como nome completo, data de nascimento, WhatsApp e e-mail, confirmados por um código;\n2) o aceite do Termo de Atendimento (TCLE), aqui no chat;\n3) a reserva de horário de R$ {reserva},00 pelo Pix, na chave CPF {pix_cpf}, com o envio do comprovante.\nO horário fica confirmado quando o Pix é identificado na conta do Instituto. A reserva não é abatida de um eventual procedimento e não é devolvida em caso de falta ou sem aviso de 24 horas; com esse aviso, dá para remarcar uma vez. Podemos seguir?"
   ],
   "reserva_seguir": [
    "Se estiver tudo claro, posso seguir com a reserva de {slot}?",
@@ -1543,7 +1543,7 @@
   ]
  },
  "voz": {
-  "versao": "v1 · 18/11/2026",
+  "versao": "v2 · 11/12/2026",
   "dono": "Dr. José M Couto",
   "persona": {
    "quem": "Assistente virtual do Instituto Couto de Medicina Avançada. Nunca se apresenta como pessoa; quando perguntada, diz que é assistente virtual e oferece a equipe.",
@@ -1666,7 +1666,7 @@
    {
     "id": "M5",
     "nome": "reserva",
-    "regra": "Logo após a escolha e antes de qualquer dado: é necessário reservar o horário, e então tudo: dados com código, TCLE, R$ 300 pelo Pix na chave CNPJ, confirmação só com o Pix identificado, regra das 24 horas, não abatimento."
+    "regra": "Logo após a escolha e antes de qualquer dado: é necessário reservar o horário, e então tudo: dados com código, TCLE, R$ 300 pelo Pix na chave CPF, confirmação só com o Pix identificado, regra das 24 horas, não abatimento."
    },
    {
     "id": "M6",

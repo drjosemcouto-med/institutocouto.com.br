@@ -148,12 +148,12 @@
    await fala(fill(M.reserva_ok,v)); cartaoPix(); cartaoPreparo(); await fala(fill(M.convite_pitch,{nome:v.nome,meta:META})); render(); }); }
  function crc16(s){ let c=0xFFFF; for(const ch of new TextEncoder().encode(s)){ c^=ch<<8; for(let i=0;i<8;i++) c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF; } return c.toString(16).toUpperCase().padStart(4,'0'); }
  function pixPayload(valor,txid){ const fld=(id,v)=>id+String(v.length).padStart(2,'0')+v, sem=(t,n)=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().slice(0,n);
-  const p=fld('00','01')+fld('26',fld('00','br.gov.bcb.pix')+fld('01',String(CFG.pix_chave_cnpj).replace(/\D/g,'')))+fld('52','0000')+fld('53','986')+fld('54',Number(valor).toFixed(2))+fld('58','BR')+fld('59',sem(CFG.pix_nome||'',25))+fld('60',sem(CFG.pix_cidade||'',15))+fld('62',fld('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'***'))+'6304';
+  const p=fld('00','01')+fld('26',fld('00','br.gov.bcb.pix')+fld('01',String(CFG.pix_chave_cpf).replace(/\D/g,'')))+fld('52','0000')+fld('53','986')+fld('54',Number(valor).toFixed(2))+fld('58','BR')+fld('59',sem(CFG.pix_nome||'',25))+fld('60',sem(CFG.pix_cidade||'',15))+fld('62',fld('05',(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'***'))+'6304';
   return p+crc16(p); }
- function cartaoPix(){ const c=cartao('Reserva de horário · Pix','pix'), d=conv.dados, e=conv.escolha||{}, chave=String(CFG.pix_chave_cnpj).replace(/\D/g,''), chaveFmt=chave.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5');
+ function cartaoPix(){ const c=cartao('Reserva de horário · Pix','pix'), d=conv.dados, e=conv.escolha||{}, chave=String(CFG.pix_chave_cpf).replace(/\D/g,''), chaveFmt=chave.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/,'$1.$2.$3-$4');
   const cod=pixPayload(CFG.reserva_valor,'AVAL'+String(reservaId).replace(/[^a-f0-9]/gi,'').slice(0,8));
   const b1=el('button',{type:'button',text:'Copiar chave'}), b2=el('button',{type:'button',class:'pri',text:'Copiar Pix copia e cola'});
-  c.append(el('div',{class:'valor',text:'R$ '+CFG.reserva_valor+',00'}),el('p',{},el('b',{text:'Chave Pix (CNPJ): '}),document.createTextNode(chaveFmt)),el('p',{text:CFG.pix_titular||''}),el('div',{class:'acoes'},b2,b1));
+  c.append(el('div',{class:'valor',text:'R$ '+CFG.reserva_valor+',00'}),el('p',{},el('b',{text:'Chave Pix (CPF): '}),document.createTextNode(chaveFmt)),el('p',{text:CFG.pix_titular||''}),el('div',{class:'acoes'},b2,b1));
   b1.onclick=()=>copiar(chave,b1,'Chave copiada'); b2.onclick=()=>{ copiar(cod,b2,'Código copiado'); track('pix_copiado'); };
   const txt='Olá! Fiz a pré-reserva pela página para '+(e.rotulo||'')+' ('+(d.nome||'')+'). Segue o comprovante do Pix de R$ '+CFG.reserva_valor+',00.';
   c.append(el('div',{class:'acoes'},el('a',{class:'wa pri',href:waLink(CFG.whatsapp_oficial,txt),target:'_blank',rel:'noopener',text:'Enviar comprovante pelo WhatsApp'})));

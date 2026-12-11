@@ -201,7 +201,7 @@ export function lerClima(texto, kb) {
   return null;
 }
 
-const fmtCNPJ = (x) => String(x ?? "").replace(/\D/g, "").replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5");
+const fmtCPF = (x) => String(x ?? "").replace(/\D/g, "").replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, "$1.$2.$3-$4");
 // tira a última frase se ela for pergunta: quando a fala ganha outra pergunta no fim, fica uma só
 const semPerguntaFinal = (s) => String(s).replace(/[^.!?\n]*\?\s*$/, "").trim();
 
@@ -271,7 +271,7 @@ export async function responder(conv, texto, kb, ctx = {}) {
   c.turnos++; c.historico.push({ r: "u", t: String(texto).slice(0, 600) });
   const cfg = kb.config, M = variar(kb.mensagens, c);
   const v = { avaliacao_minutos: cfg.avaliacao_minutos, reserva: cfg.reserva_valor, whatsapp: cfg.whatsapp_oficial_exibicao, nome: c.dados.nome?.split(" ")[0] ?? "", meta: cfg.indicacao?.meta ?? 5,
-    regiao: kb.valores?.[c.dados.regiao]?.rotulo ?? "essa região", pix_cnpj: fmtCNPJ(cfg.pix_chave_cnpj) };
+    regiao: kb.valores?.[c.dados.regiao]?.rotulo ?? "essa região", pix_cpf: fmtCPF(cfg.pix_chave_cpf) };
   const fim = (resposta, camada, acao = null, extra = {}, isenta = []) => {
     v.regiao = kb.valores?.[c.dados.regiao]?.rotulo ?? "essa região"; v.na_regiao = kb.valores?.[c.dados.regiao]?.em ?? "nessa região";
     resposta = preencher(resposta, v).replace(/\{[a-z_0-9]+\}/g, "").replace(/ {2,}/g, " ");   // nenhuma chave crua chega ao cliente

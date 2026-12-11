@@ -142,7 +142,7 @@ test("jornada completa até reserva", async () => {
   r = await falar(r.conv, "quanto custa?");
   assert.equal(r.conv.estado, "horarios"); assert.match(r.resposta, /2\) /);
   r = await falar(r.conv, "2");
-  assert.equal(r.conv.estado, "combinar"); for (const x of [/necessário reservar o seu horário/, /R\$ 300,00/, /35\.000\.039\/0001-93/, /TCLE/, /24 horas/, /identificado na conta/, /não é abatida/]) assert.match(r.resposta, x);
+  assert.equal(r.conv.estado, "combinar"); for (const x of [/necessário reservar o seu horário/, /R\$ 300,00/, /chave CPF \d{3}\.\d{3}\.\d{3}-\d{2}/, /TCLE/, /24 horas/, /identificado na conta/, /não é abatida/]) assert.match(r.resposta, x);
   assert.doesNotMatch(r.resposta, /LGPD|nome completo\?/);
   r = await falar(r.conv, "sim");
   assert.equal(r.conv.estado, "dados"); assert.match(r.resposta, /LGPD/);

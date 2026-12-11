@@ -44,7 +44,7 @@ test("M5 · reserva: logo após a escolha, 'é necessário reservar' e tudo, ant
     const c = await ate("horarios", s);
     const r = await falar(c, "2");
     assert.equal(r.conv.estado, "combinar"); assert.equal(r.conv.dados.nome, undefined);
-    for (const x of [/necessário reservar o seu horário/, /R\$ 300,00/, /Pix/, /35\.000\.039\/0001-93/, /Termo de Atendimento \(TCLE\)/, /código/, /identificado na conta/, /24 horas/, /remarcar uma vez/, /não é abatida/, /comprovante/])
+    for (const x of [/necessário reservar o seu horário/, /R\$ 300,00/, /Pix/, /chave CPF \d{3}\.\d{3}\.\d{3}-\d{2}/, /Termo de Atendimento \(TCLE\)/, /código/, /identificado na conta/, /24 horas/, /remarcar uma vez/, /não é abatida/, /comprovante/])
       assert.match(r.resposta, x, `${s}: ${x}`);
     assert.equal(perguntas(r.resposta), 1); assert.match(r.resposta.trim(), /Podemos seguir\?$/); limpa(r);
     const ok = await falar(r.conv, "sim");
