@@ -412,7 +412,9 @@ function atualizarResumo(){
   verificar();
 }
 function verificar(){
-  var todos = document.getElementById('aceite-final').checked;
+  var pontos = document.querySelectorAll('input.t');
+  var lidos = Array.prototype.every.call(pontos, function(c){ return c.checked; });
+  var todos = document.getElementById('aceite-final').checked && lidos;
   var ok = todos && escolhido && document.getElementById('nome').value.trim() && document.getElementById('zap').value.trim() && document.getElementById('email').value.trim() && document.getElementById('local').value.trim();
   document.getElementById('btn-confirmar').disabled = !ok;
 }
