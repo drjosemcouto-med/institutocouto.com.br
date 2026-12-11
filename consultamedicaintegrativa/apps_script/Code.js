@@ -7,16 +7,15 @@
 var CFG = {
   tz: 'America/Sao_Paulo',
   duracao_min: 40,
-  inicio_h: 14,          // primeira consulta às 14:00
-  fim_h: 19,             // a última consulta termina até 19:00
+  // janelas por dia da semana ('u' do Apps Script: 1 = segunda ... 7 = domingo); [início h, fim h]
+  janelas: { 4: [14, 21], 5: [14, 21], 6: [7, 14] },   // quinta e sexta, 14h às 21h; sábado, 7h às 14h
   antecedencia_h: 2,     // não oferece horário com menos de 2 h de antecedência
   dias_janela: 14,       // procura horários nos próximos 14 dias
-  dias_uteis: [1, 2, 3, 4, 5],
   marca: 'PRÉ-RESERVA · Consulta integrativa online',
   rotina: '[ROTINA]',
   servico: 'CONSULTA-ONLINE',
   valor: 'R$ 450,00',
-  versao: '1.0.0'
+  versao: '1.1.0'
 };
 
 var DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
@@ -66,7 +65,7 @@ function conflita_(ini, fim, ocup) {
   return false;
 }
 
-// Gera os horários livres: seg. a sex., 14:00 a 19:00, blocos de 40 min, com 2 h de antecedência.
+// Gera os horários livres: quinta e sexta, 14:00 às 21:00; sábado, 07:00 às 14:00; blocos de 40 min, com 2 h de antecedência.
 function horarios_(agora) {
   var fimJanela = new Date(agora.getTime() + CFG.dias_janela * 86400000);
   var ocup = ocupados_(agora, new Date(fimJanela.getTime() + 86400000));
@@ -75,8 +74,9 @@ function horarios_(agora) {
     var base = new Date(agora.getTime() + dia * 86400000);
     var ymd = ymd_(base);
     var wd = Number(Utilities.formatDate(new Date(ymd + 'T12:00:00-03:00'), CFG.tz, 'u'));
-    if (CFG.dias_uteis.indexOf(wd) < 0) continue;
-    for (var min = CFG.inicio_h * 60; min + CFG.duracao_min <= CFG.fim_h * 60; min += CFG.duracao_min) {
+    var janela = CFG.janelas[wd];
+    if (!janela) continue;
+    for (var min = janela[0] * 60; min + CFG.duracao_min <= janela[1] * 60; min += CFG.duracao_min) {
       var ini = new Date(ymd + 'T' + pad_(Math.floor(min / 60)) + ':' + pad_(min % 60) + ':00-03:00');
       var fim = new Date(ini.getTime() + CFG.duracao_min * 60000);
       if (ini.getTime() < agora.getTime() + CFG.antecedencia_h * 3600000) continue;

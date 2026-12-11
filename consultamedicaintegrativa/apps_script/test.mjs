@@ -65,17 +65,23 @@ function comRelogio(iso, fn) {
 const tests = [];
 const t = (nome, fn) => tests.push([nome, fn]);
 
-t('horários: seg. a sex., 14h às 19h, blocos de 40 min, antecedência de 2 h', () => {
+t('horários: quinta e sexta 14h às 21h, sábado 7h às 14h, blocos de 40 min, antecedência de 2 h', () => {
   comRelogio('2026-12-10T13:00:00-03:00', () => {
     const A = criaAmbiente();
     const r = J(A.ctx.doGet({ parameter: { acao: 'horarios' } }));
     const chaves = r.slots.map((s) => s.chave);
     // quinta 10/12 às 13h: com 2 h de antecedência, o primeiro é 15:00 -> 14:00 e 14:40 ficam fora; o bloco de 15:20 entra
     assert.equal(chaves[0], '2026-12-10 15:20');
-    assert.ok(chaves.includes('2026-12-10 18:00'));
-    assert.ok(!chaves.includes('2026-12-10 18:40'), 'não pode terminar depois das 19h');
-    assert.ok(chaves.every((c) => !/ (1[0-3]|19|2[0-3]|0\d):/.test(c)), 'só entre 14h e 18h20 de início');
-    assert.ok(!chaves.some((c) => c.startsWith('2026-12-12')) && !chaves.some((c) => c.startsWith('2026-12-13')), 'sábado e domingo fora');
+    assert.ok(chaves.includes('2026-12-10 20:00'), 'último bloco da quinta: 20h às 20h40');
+    assert.ok(!chaves.includes('2026-12-10 20:40'), 'não pode terminar depois das 21h');
+    assert.ok(chaves.includes('2026-12-11 14:00'), 'sexta começa às 14h');
+    assert.ok(chaves.includes('2026-12-12 07:00'), 'sábado começa às 7h');
+    assert.ok(chaves.includes('2026-12-12 13:00'), 'último bloco do sábado: 13h às 13h40');
+    assert.ok(!chaves.includes('2026-12-12 13:40'), 'sábado termina até as 14h');
+    assert.ok(!chaves.some((c) => /^2026-12-12 (1[4-9]|2[0-3]):/.test(c)), 'sábado à tarde fora');
+    assert.ok(!chaves.some((c) => c.startsWith('2026-12-13')), 'domingo fora');
+    assert.ok(!chaves.some((c) => c.startsWith('2026-12-14')), 'segunda fora');
+    assert.ok(!chaves.some((c) => c.startsWith('2026-12-16')), 'quarta fora');
     assert.equal(r.slots[0].rotulo, 'quinta-feira, 10/12, às 15:20');
   });
 });
@@ -182,11 +188,29 @@ t('integração HÓRUS: chave errada é recusada; chave certa devolve pessoas e 
   });
 });
 
-t('pré-reserva fora da regra (sábado) é recusada mesmo com chamada direta', () => {
+t('pré-reserva no sábado à tarde (fora da janela) é recusada mesmo com chamada direta', () => {
   comRelogio('2026-12-10T08:00:00-03:00', () => {
     const A = criaAmbiente();
     const r = J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'a@x.com', slot_inicio: '2026-12-12 15:00', aceite: true }) } }));
     assert.equal(r.ok, false); assert.equal(A.criados.length, 0);
+  });
+});
+
+t('pré-reserva em segunda-feira (dia fora da regra) é recusada mesmo com chamada direta', () => {
+  comRelogio('2026-12-10T08:00:00-03:00', () => {
+    const A = criaAmbiente();
+    const r = J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'a@x.com', slot_inicio: '2026-12-14 15:00', aceite: true }) } }));
+    assert.equal(r.ok, false); assert.equal(r.erro, 'indisponivel'); assert.equal(A.criados.length, 0);
+  });
+});
+
+t('pré-reserva no sábado de manhã (9h) é aceita e cria evento de 40 min', () => {
+  comRelogio('2026-12-10T08:00:00-03:00', () => {
+    const A = criaAmbiente();
+    const r = J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'a@x.com', slot_inicio: '2026-12-12 09:00', aceite: true }) } }));
+    assert.equal(r.ok, true); assert.equal(A.criados.length, 1);
+    assert.equal((A.criados[0].fim - A.criados[0].ini) / 60000, 40);
+    assert.equal(r.slot_rotulo, 'sábado, 12/12, às 09:00');
   });
 });
 

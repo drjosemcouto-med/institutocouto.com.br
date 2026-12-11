@@ -207,7 +207,7 @@ fbq('track', 'PageView');
 <section>
   <div class="wrap">
     <h2 id="horarios-sec">Escolha o horário</h2>
-    <p class="aviso">Mostramos sempre dois horários. Escolha um deles para continuar. Atendimentos de segunda a sexta, no horário indicado em cada opção.</p>
+    <p class="aviso">Mostramos sempre dois horários. Escolha um deles para continuar. Atendimentos às quintas e sextas, das 14h às 21h, e aos sábados, das 7h às 14h, no horário indicado em cada opção.</p>
 
     <h3>1. Modalidade</h3>
     <div class="slots" style="grid-template-columns:1fr 1fr">
@@ -362,7 +362,7 @@ function escolherMod(m){
   escolhido = null; atualizarResumo(); gerarHorarios();
 }
 
-// Horários reais: o backend lê a agenda do Dr. Couto (seg. a sex., 14:00 às 19:00, antecedência de 2 horas).
+// Horários reais: o backend lê a agenda do Dr. Couto (quinta e sexta, 14:00 às 21:00; sábado, 07:00 às 14:00; antecedência de 2 horas).
 // Se o backend não responder, a página não inventa horários: orienta o contato pelo WhatsApp.
 var API = 'https://script.google.com/macros/s/AKfycbz-kxuAt7RVHNHT0GHBuv2ULD_OkglUXr5tT5YPRReJvTDMuhcd0KhuU_jAT7P2nu3s/exec';
 var escolhidoChave = null;
