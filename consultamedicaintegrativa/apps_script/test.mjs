@@ -4,6 +4,8 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
 const TZ = 'America/Sao_Paulo';
+// dados obrigatórios de teste (CPF sintético com dígitos válidos)
+const DADOS_T = { cpf: '52998224725', nascimento: '1990-05-10', cidade: 'São José dos Campos, SP' };
 function fmt(d, tz, f) {
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', hour12: false, minute: '2-digit', weekday: 'short' }).formatToParts(d);
@@ -115,7 +117,7 @@ t('reserva: cria evento de pré-reserva, avisa por e-mail e some da lista de hor
     const A = criaAmbiente();
     const h = J(A.ctx.doGet({ parameter: { acao: 'horarios' } })).slots;
     const body = { acao: 'reservar', nome: 'Carla Mendes Lima', whatsapp: '(12) 99999-0000', email: 'Carla@X.com',
-      slot_inicio: h[0].chave, aceite: true, cidade: 'São José dos Campos SP', nascimento: '1985-04-10' };
+      slot_inicio: h[0].chave, aceite: true, ...DADOS_T, cidade: 'São José dos Campos SP', nascimento: '1985-04-10' };
     const r = J(A.ctx.doPost({ postData: { contents: JSON.stringify(body) } }));
     assert.equal(r.ok, true); assert.equal(r.slot_ok, true);
     assert.equal(A.criados.length, 1);
@@ -132,7 +134,7 @@ t('reserva: horário ocupado na agenda real é recusado, sem criar evento', () =
   comRelogio('2026-12-10T08:00:00-03:00', () => {
     const seed = [{ id: 'a', titulo: 'Paciente X', ini: new Date('2026-12-10T14:00:00-03:00'), fim: new Date('2026-12-10T14:40:00-03:00') }];
     const A = criaAmbiente(seed);
-    const body = { acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'ana@x.com', slot_inicio: '2026-12-10 14:00', aceite: true };
+    const body = { acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'ana@x.com', slot_inicio: '2026-12-10 14:00', aceite: true, ...DADOS_T };
     const r = J(A.ctx.doPost({ postData: { contents: JSON.stringify(body) } }));
     assert.equal(r.ok, false);
     assert.equal(r.erro, 'indisponivel');
@@ -143,12 +145,19 @@ t('reserva: horário ocupado na agenda real é recusado, sem criar evento', () =
 t('reserva: validações (nome, WhatsApp, e-mail, aceite)', () => {
   comRelogio('2026-12-10T08:00:00-03:00', () => {
     const A = criaAmbiente();
-    const base = { acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'ana@x.com', slot_inicio: '2026-12-10 15:20', aceite: true };
+    const base = { acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'ana@x.com', slot_inicio: '2026-12-10 15:20', aceite: true, ...DADOS_T };
     const cases = [
       [{ nome: 'Ana' }, 'nome'],
       [{ whatsapp: '1234' }, 'whatsapp'],
       [{ email: 'ana@' }, 'email'],
       [{ aceite: false }, 'aceite'],
+      [{ cpf: '' }, 'cpf'],
+      [{ cpf: '12345678900' }, 'cpf'],
+      [{ cpf: '11111111111' }, 'cpf'],
+      [{ nascimento: '' }, 'nascimento'],
+      [{ nascimento: '1990-02-30' }, 'nascimento'],
+      [{ nascimento: '2999-01-01' }, 'nascimento'],
+      [{ cidade: 'SP' }, 'cidade'],
     ];
     for (const [over, esperado] of cases) {
       const r = J(A.ctx.doPost({ postData: { contents: JSON.stringify({ ...base, ...over }) } }));
@@ -161,7 +170,7 @@ t('reserva: validações (nome, WhatsApp, e-mail, aceite)', () => {
 t('dupla reserva: segundo visitante no mesmo horário recebe "indisponivel"', () => {
   comRelogio('2026-12-10T08:00:00-03:00', () => {
     const A = criaAmbiente();
-    const body = (n) => ({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: n + ' Silva', whatsapp: '12991112222', email: n + '@x.com', slot_inicio: '2026-12-10 15:20', aceite: true }) } });
+    const body = (n) => ({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: n + ' Silva', whatsapp: '12991112222', email: n + '@x.com', slot_inicio: '2026-12-10 15:20', aceite: true, ...DADOS_T }) } });
     assert.equal(J(A.ctx.doPost(body('Ana'))).ok, true);
     const r2 = J(A.ctx.doPost(body('Bia')));
     assert.equal(r2.ok, false); assert.equal(r2.erro, 'indisponivel');
@@ -172,7 +181,7 @@ t('dupla reserva: segundo visitante no mesmo horário recebe "indisponivel"', ()
 t('integração HÓRUS: chave errada é recusada; chave certa devolve pessoas e reservas no formato do pull', () => {
   comRelogio('2026-12-10T08:00:00-03:00', () => {
     const A = criaAmbiente();
-    J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: 'Ana Lima', whatsapp: '(12) 99111-2222', email: 'ana@x.com', slot_inicio: '2026-12-10 15:20', aceite: true, cidade: 'SJC' }) } }));
+    J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: 'Ana Lima', whatsapp: '(12) 99111-2222', email: 'ana@x.com', slot_inicio: '2026-12-10 15:20', aceite: true, ...DADOS_T, cidade: 'SJC' }) } }));
     const ruim = J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'integracao', chave: 'errada' }) } }));
     assert.equal(ruim.ok, false); assert.equal(ruim.erro, 'chave');
     const ok = J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'integracao', chave: 'chave-teste-123' }) } }));
@@ -184,6 +193,9 @@ t('integração HÓRUS: chave errada é recusada; chave certa devolve pessoas e 
     assert.equal(r.slot_rotulo, 'quinta-feira, 10/12, às 15:20');
     assert.equal(r.status, 'aguardando');
     assert.equal(p.whatsapp, '12991112222');
+    assert.equal(p.cpf, DADOS_T.cpf);
+    assert.equal(p.nascimento, DADOS_T.nascimento);
+    assert.equal(p.cidade, 'SJC');
     assert.equal(p.consent_versao, 'consulta-online-1.0');
   });
 });
@@ -191,7 +203,7 @@ t('integração HÓRUS: chave errada é recusada; chave certa devolve pessoas e 
 t('pré-reserva no sábado à tarde (fora da janela) é recusada mesmo com chamada direta', () => {
   comRelogio('2026-12-10T08:00:00-03:00', () => {
     const A = criaAmbiente();
-    const r = J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'a@x.com', slot_inicio: '2026-12-12 15:00', aceite: true }) } }));
+    const r = J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'a@x.com', slot_inicio: '2026-12-12 15:00', aceite: true, ...DADOS_T }) } }));
     assert.equal(r.ok, false); assert.equal(A.criados.length, 0);
   });
 });
@@ -199,7 +211,7 @@ t('pré-reserva no sábado à tarde (fora da janela) é recusada mesmo com chama
 t('pré-reserva em segunda-feira (dia fora da regra) é recusada mesmo com chamada direta', () => {
   comRelogio('2026-12-10T08:00:00-03:00', () => {
     const A = criaAmbiente();
-    const r = J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'a@x.com', slot_inicio: '2026-12-14 15:00', aceite: true }) } }));
+    const r = J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'a@x.com', slot_inicio: '2026-12-14 15:00', aceite: true, ...DADOS_T }) } }));
     assert.equal(r.ok, false); assert.equal(r.erro, 'indisponivel'); assert.equal(A.criados.length, 0);
   });
 });
@@ -207,7 +219,7 @@ t('pré-reserva em segunda-feira (dia fora da regra) é recusada mesmo com chama
 t('pré-reserva no sábado de manhã (9h) é aceita e cria evento de 40 min', () => {
   comRelogio('2026-12-10T08:00:00-03:00', () => {
     const A = criaAmbiente();
-    const r = J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'a@x.com', slot_inicio: '2026-12-12 09:00', aceite: true }) } }));
+    const r = J(A.ctx.doPost({ postData: { contents: JSON.stringify({ acao: 'reservar', nome: 'Ana Lima', whatsapp: '12991112222', email: 'a@x.com', slot_inicio: '2026-12-12 09:00', aceite: true, ...DADOS_T }) } }));
     assert.equal(r.ok, true); assert.equal(A.criados.length, 1);
     assert.equal((A.criados[0].fim - A.criados[0].ini) / 60000, 40);
     assert.equal(r.slot_rotulo, 'sábado, 12/12, às 09:00');

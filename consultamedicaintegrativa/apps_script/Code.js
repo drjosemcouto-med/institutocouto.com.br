@@ -89,6 +89,21 @@ function horarios_(agora) {
 
 function pad_(n) { return (n < 10 ? '0' : '') + n; }
 
+// CPF com dígitos verificadores (mesma regra do site)
+function cpfOk_(valor) {
+  var c = String(valor || '').replace(/\D/g, '');
+  if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+  var s = 0, i, d;
+  for (i = 0; i < 9; i++) s += Number(c.charAt(i)) * (10 - i);
+  d = (s * 10) % 11; if (d === 10) d = 0;
+  if (d !== Number(c.charAt(9))) return false;
+  s = 0;
+  for (i = 0; i < 10; i++) s += Number(c.charAt(i)) * (11 - i);
+  d = (s * 10) % 11; if (d === 10) d = 0;
+  return d === Number(c.charAt(10));
+}
+
+// dados obrigatórios: nome, WhatsApp, e-mail, CPF, nascimento, cidade e aceite do termo
 function valida_(b) {
   var nome = String(b.nome || '').trim().replace(/\s+/g, ' ');
   var zap = String(b.whatsapp || '').replace(/\D/g, '');
@@ -96,6 +111,12 @@ function valida_(b) {
   if (nome.split(' ').length < 2) return 'nome';
   if (!/^\d{2}9?\d{8}$/.test(zap)) return 'whatsapp';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'email';
+  if (!cpfOk_(b.cpf)) return 'cpf';
+  var mn = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(b.nascimento || ''));
+  if (!mn) return 'nascimento';
+  var dn = new Date(Number(mn[1]), Number(mn[2]) - 1, Number(mn[3]));
+  if (dn.getMonth() !== Number(mn[2]) - 1 || dn.getFullYear() < 1900 || dn > new Date()) return 'nascimento';
+  if (String(b.cidade || '').trim().length < 3) return 'cidade';
   if (!b.aceite) return 'aceite';
   return null;
 }
@@ -112,13 +133,15 @@ function reservar_(b) {
 
   var nome = String(b.nome).trim().replace(/\s+/g, ' ');
   var zap = String(b.whatsapp).replace(/\D/g, '');
+  var cpf = String(b.cpf).replace(/\D/g, '');
   var payload = {
     id: Utilities.getUuid(),
     nome: nome,
     whatsapp: zap,
     email: String(b.email).trim().toLowerCase(),
-    nascimento: b.nascimento || '',
-    cidade: b.cidade || '',
+    cpf: cpf,
+    nascimento: b.nascimento,
+    cidade: String(b.cidade).trim(),
     modalidade: b.modalidade === 'fastmed' ? 'FastMed Consulting' : 'Consulta integrativa online',
     slot_inicio: b.slot_inicio,
     slot_rotulo: rotulo_(ini),
@@ -133,7 +156,8 @@ function reservar_(b) {
     'Valor: ' + CFG.valor + ' · ' + CFG.duracao_min + ' min · retorno incluído em até 45 dias.',
     'Pix: CPF 086.160.797-00 · José Manuel Couto Junior · pendente de identificação.',
     'WhatsApp: ' + zap + ' · E-mail: ' + payload.email + ' · Cidade: ' + payload.cidade,
-    'Nascimento: ' + (payload.nascimento || 'não informado'),
+    'CPF: ' + cpf.slice(0, 3) + '.' + cpf.slice(3, 6) + '.' + cpf.slice(6, 9) + '-' + cpf.slice(9) + ' (cliente)',
+    'Nascimento: ' + payload.nascimento,
     'Termo de teleconsulta aceito pelo site.',
     '[LP-JSON] ' + JSON.stringify(payload)
   ].join('\n');
@@ -175,7 +199,7 @@ function integracao_(b) {
     var pid = 'cons-' + p.whatsapp;
     if (!pessoas[pid]) {
       pessoas[pid] = { id: pid, tipo: 'agendamento', nome: p.nome, whatsapp: p.whatsapp, email: p.email,
-        nascimento: p.nascimento, cidade: p.cidade, como_conheceu: 'site consulta online',
+        cpf: p.cpf || '', nascimento: p.nascimento, cidade: p.cidade, como_conheceu: 'site consulta online',
         consent_em: p.aceite_em, consent_versao: 'consulta-online-1.0', origem: 'consulta-online' };
     }
     reservas.push({ id: p.id, pessoa_id: pid, whatsapp: p.whatsapp, status: p.status || 'aguardando',
