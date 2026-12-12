@@ -604,6 +604,31 @@ function escolherMod(m){
 // Horários reais: o backend lê a agenda do Dr. Couto (quinta e sexta, 14:00 às 21:00; sábado, 07:00 às 14:00; antecedência de 2 horas).
 // Se o backend não responder, a página não inventa horários: orienta o contato pelo WhatsApp.
 var API = 'https://script.google.com/macros/s/AKfycbz-kxuAt7RVHNHT0GHBuv2ULD_OkglUXr5tT5YPRReJvTDMuhcd0KhuU_jAT7P2nu3s/exec';
+var PONTE = 'api.php';
+// Chama primeiro a ponte no proprio dominio, que funciona mesmo em redes que
+// nao alcancam o Google. Se a ponte nao existir ou falhar, tenta o endereco direto.
+function chamarBackend(opcoes){
+  var consulta = opcoes.consulta || '';
+  var corpo = opcoes.corpo || null;
+  var ms = opcoes.ms || 20000;
+  function tentar(base){
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var limite = setTimeout(function(){ if (ctrl) { try { ctrl.abort(); } catch(e){} } }, ms);
+    var cfg = { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined };
+    if (corpo){ cfg.method = 'POST'; cfg.headers = { 'Content-Type': 'text/plain;charset=utf-8' }; cfg.body = corpo; }
+    return fetch(base + consulta, cfg)
+      .then(function(r){
+        clearTimeout(limite);
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      })
+      .then(function(j){
+        if (j && j.erro === 'ponte') throw new Error('ponte indisponivel');
+        return j;
+      }, function(e){ clearTimeout(limite); throw e; });
+  }
+  return tentar(PONTE).catch(function(){ return tentar(API); });
+}
 var escolhidoChave = null;
 
 function chaveParaData(c){ return new Date(c.replace(' ', 'T') + ':00-03:00'); }
@@ -642,16 +667,13 @@ function gerarHorarios(){
     document.getElementById('aviso-horario').innerHTML = 'A agenda não respondeu agora. Você não precisa esperar: a equipe marca por aqui, no mesmo valor e nas mesmas condições.<br><br><a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + ZAP + '?text=' + texto + '">Marcar pelo WhatsApp</a>';
   }
   function buscarHorarios(tentativa){
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var limite = setTimeout(function(){ if (ctrl) { try { ctrl.abort(); } catch(e){} } }, 6000);
     var lento = setTimeout(function(){
       document.getElementById('aviso-horario').textContent = 'A agenda está demorando um pouco. Só mais um instante.';
     }, 3000);
-    fetch(API + '?acao=horarios', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
-      .then(function(r){ return r.json(); })
-      .then(function(j){ clearTimeout(limite); clearTimeout(lento); desenhar(j); })
+    chamarBackend({ consulta: '?acao=horarios', ms: 9000 })
+      .then(function(j){ clearTimeout(lento); desenhar(j); })
       .catch(function(){
-        clearTimeout(limite); clearTimeout(lento);
+        clearTimeout(lento);
         if (tentativa < 2){
           document.getElementById('aviso-horario').textContent = 'Conexão instável. Tentando de novo...';
           setTimeout(function(){ buscarHorarios(tentativa + 1); }, 1200);
@@ -720,8 +742,7 @@ function confirmar(){
     acao: 'reservar', modalidade: 'consulta', nome: v('nome'), whatsapp: v('zap'), email: v('email'),
     cidade: v('local'), cpf: v('cpf').replace(/\D/g, ''), nascimento: v('nasc'), slot_inicio: escolhidoChave, aceite: true
   };
-  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corpo) })
-    .then(function(r){ return r.json(); })
+  chamarBackend({ corpo: JSON.stringify(corpo), ms: 30000 })
     .then(function(j){
       if (j && j.ok && j.slot_ok){
         if (typeof fbq === 'function') fbq('track', 'Lead');
