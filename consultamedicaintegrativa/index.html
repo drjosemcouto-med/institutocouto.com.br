@@ -478,18 +478,18 @@ fbq('track', 'PageView');
   <div class="wrap">
     <h2>Seus dados e aceite</h2>
     <form id="form" onsubmit="return false">
-      <label>Nome completo</label>
+      <label for="nome">Nome completo</label>
       <input type="text" id="nome" autocomplete="name" required>
-      <label>CPF (obrigatório)</label>
+      <label for="cpf">CPF (obrigatório)</label>
       <input type="text" id="cpf" inputmode="numeric" maxlength="14" autocomplete="off" required>
-      <label>Data de nascimento (obrigatória)</label>
-      <input type="date" id="nasc" required>
-      <label>WhatsApp com DDD</label>
-      <input type="tel" id="zap" required>
-      <label>E-mail</label>
-      <input type="email" id="email" required>
-      <label>Cidade e estado onde você está agora</label>
-      <input type="text" id="local" required>
+      <label for="nasc">Data de nascimento (obrigatória)</label>
+      <input type="date" id="nasc" autocomplete="bday" required>
+      <label for="zap">WhatsApp com DDD</label>
+      <input type="tel" id="zap" inputmode="tel" autocomplete="tel" required>
+      <label for="email">E-mail</label>
+      <input type="email" id="email" autocomplete="email" required>
+      <label for="local">Cidade e estado onde você está agora</label>
+      <input type="text" id="local" autocomplete="address-level2" required>
 
       <div id="fastmed-req" class="oculto">
         <label class="ck"><input type="checkbox" id="c-prontuario"> Tenho prontuário ativo no Instituto Couto (consulta integrativa realizada) ou envio a receita anterior para análise.</label>
@@ -612,45 +612,56 @@ function gerarHorarios(){
   var box = document.getElementById('horarios'); box.innerHTML = '';
   escolhido = null; escolhidoChave = null; atualizarResumo();
   if (MOD !== 'consulta') return;
-  document.getElementById('aviso-horario').textContent = 'Carregando horários da agenda...';
-  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  var expirou = false;
-  var tempoLimite = setTimeout(function(){ expirou = true; if (ctrl) { try { ctrl.abort(); } catch(e){} } }, 12000);
-  fetch(API + '?acao=horarios', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
-    .then(function(r){ return r.json(); })
-    .then(function(j){
-      if (!j || !j.ok || !Array.isArray(j.slots)) throw new Error('resposta inválida');
-      var lista = j.slots;
-      var escolhidos = [];
-      if (lista.length) escolhidos.push(lista[0]);
-      for (var i = 1; i < lista.length && escolhidos.length < 2; i++){
-        if (lista[i].chave.slice(0,10) !== lista[0].chave.slice(0,10)) escolhidos.push(lista[i]);
-      }
-      if (!escolhidos.length){
-        document.getElementById('aviso-horario').textContent = 'Não há horários livres nos próximos dias. Fale com a equipe pelo WhatsApp.';
-        return;
-      }
-      escolhidos.forEach(function(sl){
-        var d = chaveParaData(sl.chave);
-        var b = document.createElement('button');
-        b.className = 'slot'; b.textContent = fmtData(d) + ' às ' + fmtHora(d);
-        b.onclick = function(){
-          escolhido = d; escolhidoChave = sl.chave;
-          document.querySelectorAll('#horarios .slot').forEach(function(x){ x.classList.remove('on'); });
-          b.classList.add('on'); atualizarResumo();
-        };
-        box.appendChild(b);
+  function desenhar(j){
+    if (!j || !j.ok || !Array.isArray(j.slots)) throw new Error('resposta inválida');
+    var lista = j.slots;
+    var escolhidos = [];
+    if (lista.length) escolhidos.push(lista[0]);
+    for (var i = 1; i < lista.length && escolhidos.length < 2; i++){
+      if (lista[i].chave.slice(0,10) !== lista[0].chave.slice(0,10)) escolhidos.push(lista[i]);
+    }
+    if (!escolhidos.length){
+      document.getElementById('aviso-horario').textContent = 'Não há horários livres nos próximos dias. Fale com a equipe pelo WhatsApp.';
+      return;
+    }
+    escolhidos.forEach(function(sl){
+      var d = chaveParaData(sl.chave);
+      var b = document.createElement('button');
+      b.className = 'slot'; b.type = 'button'; b.textContent = fmtData(d) + ' às ' + fmtHora(d);
+      b.onclick = function(){
+        escolhido = d; escolhidoChave = sl.chave;
+        document.querySelectorAll('#horarios .slot').forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on'); atualizarResumo();
+      };
+      box.appendChild(b);
+    });
+    document.getElementById('aviso-horario').textContent = 'Horários da agenda. A reserva só é confirmada pela equipe após o Pix identificado.';
+  }
+  function saidaWhats(){
+    var texto = encodeURIComponent('Olá! Quero marcar a Consulta Médica Integrativa Online. A página não carregou os horários.');
+    document.getElementById('aviso-horario').innerHTML = 'A agenda não respondeu agora. Você não precisa esperar: a equipe marca por aqui, no mesmo valor e nas mesmas condições.<br><br><a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + ZAP + '?text=' + texto + '">Marcar pelo WhatsApp</a>';
+  }
+  function buscarHorarios(tentativa){
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var limite = setTimeout(function(){ if (ctrl) { try { ctrl.abort(); } catch(e){} } }, 6000);
+    var lento = setTimeout(function(){
+      document.getElementById('aviso-horario').textContent = 'A agenda está demorando um pouco. Só mais um instante.';
+    }, 3000);
+    fetch(API + '?acao=horarios', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ clearTimeout(limite); clearTimeout(lento); desenhar(j); })
+      .catch(function(){
+        clearTimeout(limite); clearTimeout(lento);
+        if (tentativa < 2){
+          document.getElementById('aviso-horario').textContent = 'Conexão instável. Tentando de novo...';
+          setTimeout(function(){ buscarHorarios(tentativa + 1); }, 1200);
+        } else {
+          saidaWhats();
+        }
       });
-      document.getElementById('aviso-horario').textContent = 'Horários da agenda. A reserva só é confirmada pela equipe após o Pix identificado.';
-    })
-    .catch(function(){
-      var texto = encodeURIComponent('Olá! Quero marcar a Consulta Médica Integrativa Online. A página não carregou os horários.');
-      document.getElementById('aviso-horario').innerHTML =
-        (expirou ? 'A agenda está demorando a responder. ' : 'Não consegui carregar os horários agora. ') +
-        'Você não precisa esperar: a equipe marca por aqui, no mesmo valor e nas mesmas condições.<br><br>' +
-        '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + ZAP + '?text=' + texto + '">Marcar pelo WhatsApp</a>';
-    })
-    .then(function(){ clearTimeout(tempoLimite); }, function(){ clearTimeout(tempoLimite); });
+  }
+  document.getElementById('aviso-horario').textContent = 'Carregando horários da agenda...';
+  buscarHorarios(1);
 }
 function fmtData(d){ return d.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long' }); }
 function fmtHora(d){ return d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }); }
