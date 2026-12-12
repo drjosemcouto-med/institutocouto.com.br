@@ -613,7 +613,10 @@ function gerarHorarios(){
   escolhido = null; escolhidoChave = null; atualizarResumo();
   if (MOD !== 'consulta') return;
   document.getElementById('aviso-horario').textContent = 'Carregando horários da agenda...';
-  fetch(API + '?acao=horarios', { cache: 'no-store' })
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var expirou = false;
+  var tempoLimite = setTimeout(function(){ expirou = true; if (ctrl) { try { ctrl.abort(); } catch(e){} } }, 12000);
+  fetch(API + '?acao=horarios', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
     .then(function(r){ return r.json(); })
     .then(function(j){
       if (!j || !j.ok || !Array.isArray(j.slots)) throw new Error('resposta inválida');
@@ -641,8 +644,13 @@ function gerarHorarios(){
       document.getElementById('aviso-horario').textContent = 'Horários da agenda. A reserva só é confirmada pela equipe após o Pix identificado.';
     })
     .catch(function(){
-      document.getElementById('aviso-horario').textContent = 'Não consegui carregar os horários agora. Fale com a equipe pelo WhatsApp para marcar.';
-    });
+      var texto = encodeURIComponent('Olá! Quero marcar a Consulta Médica Integrativa Online. A página não carregou os horários.');
+      document.getElementById('aviso-horario').innerHTML =
+        (expirou ? 'A agenda está demorando a responder. ' : 'Não consegui carregar os horários agora. ') +
+        'Você não precisa esperar: a equipe marca por aqui, no mesmo valor e nas mesmas condições.<br><br>' +
+        '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + ZAP + '?text=' + texto + '">Marcar pelo WhatsApp</a>';
+    })
+    .then(function(){ clearTimeout(tempoLimite); }, function(){ clearTimeout(tempoLimite); });
 }
 function fmtData(d){ return d.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long' }); }
 function fmtHora(d){ return d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }); }
