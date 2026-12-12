@@ -79,6 +79,20 @@ details{border:1px solid var(--borda);border-radius:10px;padding:12px 16px;margi
 summary{font-weight:700;cursor:pointer;font-size:19px;color:var(--verde)}
 footer{padding:26px 0 90px;font-size:16px;color:#555}
 .oculto{display:none}
+
+.faixa{background:radial-gradient(circle at 75% 20%,#2a2620 0%,#0E0D0C 65%);border-top:3px solid #C9A24B;border-bottom:3px solid #C9A24B}
+.faixa .wrap{display:grid;grid-template-columns:.78fr 1.22fr;gap:32px;align-items:center;padding:36px 20px}
+.faixa img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #C9A24B}
+.faixa p{font-family:Georgia,serif;font-size:28px;line-height:1.3;margin:0;color:#fff}
+.faixa small{display:block;color:#C9A24B;letter-spacing:.2em;text-transform:uppercase;font-size:13px;margin-top:16px}
+@media(max-width:720px){.faixa .wrap{grid-template-columns:1fr}.faixa p{font-size:22px}}
+.filtro{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 2px}
+.filtro button{border:2px solid var(--verde);background:#fff;color:var(--verde);border-radius:999px;padding:10px 18px;font-size:17px;font-family:inherit;cursor:pointer;font-weight:700}
+.filtro button[aria-pressed="true"]{background:var(--verde);color:#fff}
+[hidden]{display:none!important}
+.quem{display:grid;grid-template-columns:.72fr 1.28fr;gap:28px;align-items:start}
+@media(max-width:720px){.quem{grid-template-columns:1fr}}
+.quem img{width:100%;height:auto;border-radius:16px;border:2px solid var(--borda);display:block}
 </style>
 <!-- Google Analytics 4 (institutocouto.com.br) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W4V7752PFL"></script>
@@ -125,6 +139,25 @@ fbq('track', 'PageView');
   </div>
 </section>
 
+
+<section id="quem">
+  <div class="wrap">
+    <h2>Quem conduz a consulta</h2>
+    <div class="quem">
+      <img src="img/dr-couto-retrato-1.jpg" alt="Retrato do Dr. José M Couto" width="900" height="1200" loading="lazy">
+      <div>
+        <p><strong>José Manuel Couto Junior</strong>, médico, CRM-SP 209089. Conduz pessoalmente cada consulta e define o plano de cuidado. Não há repasse para equipe, e o retorno é com ele.</p>
+        <div class="grid" style="margin-top:16px">
+          <div class="card"><strong>Metabolismo e envelhecimento</strong><p>Graduação em Medicina, com pós-graduações em Endocrinologia e Metabologia e em Geriatria. São os campos que tratam de energia, hormônios, composição corporal e saúde ao longo da vida.</p></div>
+          <div class="card"><strong>Visão integrativa</strong><p>Formação em Medicina Integrativa pelo Hospital Israelita Albert Einstein. O paciente é avaliado por inteiro: rotina, sono, alimentação, movimento e histórico, além dos exames.</p></div>
+          <div class="card"><strong>Base em reabilitação</strong><p>Graduação em Fisioterapia pela UFRJ. Essa origem explica a atenção constante ao movimento, à força e à capacidade funcional.</p></div>
+          <div class="card"><strong>Olhar de gestão</strong><p>MBA Executivo em Saúde pela FGV. Serve para uma coisa prática: transformar conduta clínica em plano com prioridade, prazo e custo que cabem na sua vida.</p></div>
+        </div>
+        <p class="aviso" style="margin-top:14px">Esta página não informa especialidade médica nem título de especialista. O registro CRM-SP 209089 pode ser conferido no site do Cremesp. <a href="#trajetoria" style="color:var(--verde);font-weight:700">Ver a formação completa</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="condicoes">
   <div class="wrap">
     <h2>O que costuma trazer as pessoas até aqui</h2>
@@ -138,10 +171,22 @@ fbq('track', 'PageView');
       <a class="btn sec" style="padding:10px 16px;font-size:17px" href="#eixo-procedimentos">Procedimentos</a>
     </div>
 
-    <h3 id="eixo-metabolismo">Metabolismo e peso</h3>
-    <p class="aviso">Peso é consequência, não causa. Antes de falar em dieta, a consulta procura entender por que o corpo passa a guardar energia em vez de usar.</p>
+    <div class="filtro" role="group" aria-label="Filtrar por queixa principal">
+      <button type="button" aria-pressed="true" data-tag="todos" onclick="filtrarQuadro(this)">Ver todos</button>
+      <button type="button" aria-pressed="false" data-tag="peso" onclick="filtrarQuadro(this)">Peso e metabolismo</button>
+      <button type="button" aria-pressed="false" data-tag="hormonios" onclick="filtrarQuadro(this)">Hormônios</button>
+      <button type="button" aria-pressed="false" data-tag="energia" onclick="filtrarQuadro(this)">Energia</button>
+      <button type="button" aria-pressed="false" data-tag="sono" onclick="filtrarQuadro(this)">Sono</button>
+      <button type="button" aria-pressed="false" data-tag="foco" onclick="filtrarQuadro(this)">Foco e memória</button>
+      <button type="button" aria-pressed="false" data-tag="integral" onclick="filtrarQuadro(this)">Intestino e inflamação</button>
+      <button type="button" aria-pressed="false" data-tag="prevencao" onclick="filtrarQuadro(this)">Prevenção</button>
+    </div>
+    <p class="aviso" id="filtro-aviso">Toque no que mais incomoda e a lista se ajusta ao seu caso.</p>
 
-    <details>
+    <h3 id="eixo-metabolismo">Metabolismo e peso</h3>
+    <p class="aviso eixo-intro">Peso é consequência, não causa. Antes de falar em dieta, a consulta procura entender por que o corpo passa a guardar energia em vez de usar.</p>
+
+    <details data-tags="peso">
       <summary>Obesidade e peso que não responde mais</summary>
       <p><strong>Como aparece.</strong> A mesma dieta que já funcionou deixou de funcionar. O peso sobe devagar e desce com muito esforço, e vem junto a sensação de que o corpo passou a trabalhar contra você.</p>
       <p><strong>O que costuma estar por trás.</strong> Obesidade é uma doença crônica, com componente hormonal, inflamatório e comportamental. Resistência à insulina, alterações de tireoide, sono ruim, uso de certos medicamentos e perda de massa muscular entram na conta.</p>
@@ -149,7 +194,7 @@ fbq('track', 'PageView');
       <p><strong>O que muda quando funciona.</strong> A relação com a comida deixa de ser uma luta diária. Em vez de recomeçar toda segunda, você passa a seguir um plano que entende o seu corpo, com acompanhamento para ajustar o caminho.</p>
     </details>
 
-    <details>
+    <details data-tags="peso energia prevencao">
       <summary>Resistência à insulina e pré-diabetes</summary>
       <p><strong>Como aparece.</strong> Sono depois do almoço, fome pouco tempo após comer, vontade de doce no fim da tarde, gordura concentrada na barriga, manchas escuras no pescoço.</p>
       <p><strong>O que costuma estar por trás.</strong> A célula responde cada vez menos à insulina e o pâncreas compensa produzindo mais. Isso acontece anos antes de a glicemia de jejum sair do normal, que é justamente por que muita gente ouve que "está tudo bem".</p>
@@ -157,7 +202,7 @@ fbq('track', 'PageView');
       <p><strong>O que muda quando funciona.</strong> A energia para de oscilar ao longo do dia e a fome deixa de comandar as escolhas. É também a janela em que ainda dá para mudar a rota antes do diabetes.</p>
     </details>
 
-    <details>
+    <details data-tags="peso integral">
       <summary>Lipedema</summary>
       <p><strong>Como aparece.</strong> Pernas e braços que não afinam mesmo com dieta e treino, sensação de peso, dor ao toque, facilidade para roxos. É comum ouvir por anos que é "só retenção" ou falta de disciplina.</p>
       <p><strong>O que costuma estar por trás.</strong> O lipedema é uma doença do tecido adiposo, com forte relação hormonal, e não uma consequência de comportamento. Costuma piorar em fases de mudança hormonal, como puberdade, gestação e climatério.</p>
@@ -165,7 +210,7 @@ fbq('track', 'PageView');
       <p><strong>O que muda quando funciona.</strong> Sair da culpa já muda o dia. Com o quadro corretamente identificado, o tratamento passa a mirar dor, progressão e qualidade de vida, e não apenas o número da balança.</p>
     </details>
 
-    <details>
+    <details data-tags="peso hormonios">
       <summary>Emagrecimento travado no climatério</summary>
       <p><strong>Como aparece.</strong> A rotina continua a mesma e o corpo responde de outro jeito. A gordura muda de lugar, concentra no abdome, e o cansaço aumenta.</p>
       <p><strong>O que costuma estar por trás.</strong> A queda de estrogênio e progesterona muda o metabolismo, a distribuição de gordura e a massa muscular. O corpo fica menos flexível para alternar entre queimar gordura e usar carboidrato.</p>
@@ -174,9 +219,9 @@ fbq('track', 'PageView');
     </details>
 
     <h3 id="eixo-hormonal">Hormônios</h3>
-    <p class="aviso">Hormônio não se trata por sintoma isolado nem por modismo. Trata-se com história clínica, exame e critério.</p>
+    <p class="aviso eixo-intro">Hormônio não se trata por sintoma isolado nem por modismo. Trata-se com história clínica, exame e critério.</p>
 
-    <details>
+    <details data-tags="hormonios sono foco">
       <summary>Menopausa e climatério</summary>
       <p><strong>Como aparece.</strong> Ondas de calor, sono picado, irritabilidade, queda de libido, dores articulares, névoa mental, pele e cabelo diferentes. Muitas vezes tudo junto, e com a sensação de não ser levada a sério.</p>
       <p><strong>O que costuma estar por trás.</strong> A transição hormonal afeta muito mais do que o ciclo. Ela mexe com osso, músculo, cérebro, metabolismo e sistema cardiovascular, e o impacto varia de mulher para mulher.</p>
@@ -184,7 +229,7 @@ fbq('track', 'PageView');
       <p><strong>O que muda quando funciona.</strong> Dormir a noite inteira, voltar a reconhecer o próprio humor, recuperar disposição e prazer. É a diferença entre atravessar essa fase e viver bem dentro dela.</p>
     </details>
 
-    <details>
+    <details data-tags="hormonios energia">
       <summary>Andropausa e queda hormonal masculina</summary>
       <p><strong>Como aparece.</strong> Menos disposição, menos força no treino, sono pior, humor mais curto, gordura abdominal que apareceu sem mudança de rotina, libido reduzida.</p>
       <p><strong>O que costuma estar por trás.</strong> A queda de testosterona é gradual e se mistura com sono ruim, estresse crônico, álcool, ganho de peso e doenças metabólicas. Tratar apenas o número, sem olhar o contexto, costuma dar errado.</p>
@@ -192,7 +237,7 @@ fbq('track', 'PageView');
       <p><strong>O que muda quando funciona.</strong> Energia para o dia inteiro, treino que volta a render, humor mais estável e uma relação melhor com o próprio corpo.</p>
     </details>
 
-    <details>
+    <details data-tags="hormonios energia">
       <summary>Tireoide</summary>
       <p><strong>Como aparece.</strong> Cansaço, frio, intestino lento, queda de cabelo, inchaço, dificuldade de concentração. Ou o oposto: coração acelerado, ansiedade, perda de peso sem explicação.</p>
       <p><strong>O que costuma estar por trás.</strong> Alterações da tireoide e quadros autoimunes são frequentes e nem sempre aparecem num TSH isolado. Dose em uso, absorção e outros nutrientes influenciam o resultado.</p>
@@ -200,7 +245,7 @@ fbq('track', 'PageView');
       <p><strong>O que muda quando funciona.</strong> O corpo volta a responder. Muita gente descreve como ter saído de uma marcha lenta que já parecia parte da personalidade.</p>
     </details>
 
-    <details>
+    <details data-tags="hormonios">
       <summary>Implantes hormonais, quando fazem sentido</summary>
       <p><strong>Como aparece.</strong> A dúvida costuma chegar pronta: "ouvi falar do chip, serve para mim?".</p>
       <p><strong>O que é importante saber.</strong> Implante é uma via de administração, não um tratamento universal. Existe indicação, existe contraindicação, e existe o caso em que outra via é melhor.</p>
@@ -209,9 +254,9 @@ fbq('track', 'PageView');
     </details>
 
     <h3 id="eixo-performance">Energia e performance do corpo</h3>
-    <p class="aviso">Performance aqui não é estética nem esporte de alto rendimento. É o corpo cumprindo bem a função dele no seu dia.</p>
+    <p class="aviso eixo-intro">Performance aqui não é estética nem esporte de alto rendimento. É o corpo cumprindo bem a função dele no seu dia.</p>
 
-    <details>
+    <details data-tags="energia">
       <summary>Cansaço que não passa</summary>
       <p><strong>Como aparece.</strong> Acordar já cansado, atravessar o dia no automático, precisar de café para funcionar e ainda assim não render, ouvindo que os exames estão normais.</p>
       <p><strong>O que costuma estar por trás.</strong> Deficiência de ferro e anemia, vitamina D baixa, B12, tireoide, sono não reparador, inflamação e alterações hormonais. Em geral não é uma causa só, e é por isso que olhar um exame por vez não resolve.</p>
@@ -219,7 +264,7 @@ fbq('track', 'PageView');
       <p><strong>O que muda quando funciona.</strong> Sobra energia para depois do trabalho. Voltar a ter vontade de treinar, sair e conviver costuma ser o primeiro sinal de que o caminho faz sentido.</p>
     </details>
 
-    <details>
+    <details data-tags="energia prevencao">
       <summary>Sarcopenia e perda de massa muscular</summary>
       <p><strong>Como aparece.</strong> Força que diminui, corpo mais flácido mesmo sem grande mudança de peso, cansaço em tarefas simples, recuperação mais lenta.</p>
       <p><strong>O que costuma estar por trás.</strong> Perda de massa muscular ligada à idade, à queda hormonal, a dietas restritivas repetidas e à falta de estímulo de força. Músculo é órgão metabólico, então perder músculo piora o metabolismo inteiro.</p>
@@ -227,7 +272,7 @@ fbq('track', 'PageView');
       <p><strong>O que muda quando funciona.</strong> Mais força, mais estabilidade, menos risco de queda e fratura com o passar dos anos, e um metabolismo que trabalha a seu favor.</p>
     </details>
 
-    <details>
+    <details data-tags="foco">
       <summary>Foco, memória e clareza mental</summary>
       <p><strong>Como aparece.</strong> Esquecer palavras, reler o mesmo parágrafo, perder o fio em reuniões, a sensação de cabeça embaçada.</p>
       <p><strong>O que costuma estar por trás.</strong> Sono fragmentado, oscilação de glicemia, deficiências nutricionais, alterações hormonais e estresse crônico. A névoa mental do climatério é um exemplo frequente e pouco falado.</p>
@@ -235,7 +280,7 @@ fbq('track', 'PageView');
       <p><strong>O que muda quando funciona.</strong> Voltar a confiar na própria cabeça. Para quem trabalha com decisão e atenção, costuma ser o ganho mais valorizado.</p>
     </details>
 
-    <details>
+    <details data-tags="prevencao">
       <summary>Longevidade e saúde preventiva</summary>
       <p><strong>Como aparece.</strong> Nada dói, nada está grave, e mesmo assim existe a pergunta: estou cuidando bem do meu futuro?</p>
       <p><strong>O que costuma estar por trás.</strong> A maior parte do que define os próximos vinte anos já está mensurável hoje, em marcadores metabólicos, inflamatórios, hormonais e de composição corporal.</p>
@@ -244,9 +289,9 @@ fbq('track', 'PageView');
     </details>
 
     <h3 id="eixo-integral">Saúde integral</h3>
-    <p class="aviso">Sono, intestino, inflamação e estresse sustentam todo o resto. Quando um deles está mal, nenhum plano anda.</p>
+    <p class="aviso eixo-intro">Sono, intestino, inflamação e estresse sustentam todo o resto. Quando um deles está mal, nenhum plano anda.</p>
 
-    <details>
+    <details data-tags="sono energia">
       <summary>Sono que não descansa</summary>
       <p><strong>Como aparece.</strong> Demorar para dormir, acordar de madrugada, acordar cansada mesmo dormindo as horas que deveria.</p>
       <p><strong>O que costuma estar por trás.</strong> Alterações hormonais, apneia, ansiedade, álcool, horário de treino, luz à noite e oscilações de glicemia durante a madrugada.</p>
@@ -254,7 +299,7 @@ fbq('track', 'PageView');
       <p><strong>O que muda quando funciona.</strong> Dormir bem melhora humor, apetite, memória, peso e imunidade ao mesmo tempo. É o ponto com maior efeito em cadeia.</p>
     </details>
 
-    <details>
+    <details data-tags="integral">
       <summary>Intestino e disbiose</summary>
       <p><strong>Como aparece.</strong> Inchaço, gases, intestino preso ou solto, desconforto depois de comer, sensação de que vários alimentos fazem mal.</p>
       <p><strong>O que costuma estar por trás.</strong> Desequilíbrio da microbiota, uso repetido de antibióticos, alimentação pobre em fibras, estresse e alterações na digestão.</p>
@@ -262,7 +307,7 @@ fbq('track', 'PageView');
       <p><strong>O que muda quando funciona.</strong> Comer deixa de ser um problema. Melhora de inchaço, pele, energia e humor costuma vir junto.</p>
     </details>
 
-    <details>
+    <details data-tags="integral prevencao">
       <summary>Inflamação crônica de baixo grau</summary>
       <p><strong>Como aparece.</strong> Dores difusas, inchaço, cansaço, infecções frequentes, recuperação lenta, exames levemente alterados que nunca foram tratados como um conjunto.</p>
       <p><strong>O que costuma estar por trás.</strong> Gordura visceral, sono ruim, estresse, intestino desregulado e alimentação ultraprocessada mantêm o corpo em estado inflamatório permanente.</p>
@@ -270,7 +315,7 @@ fbq('track', 'PageView');
       <p><strong>O que muda quando funciona.</strong> Menos dor, mais disposição e um corpo que responde melhor a tudo o que vem depois, do treino ao tratamento hormonal.</p>
     </details>
 
-    <details>
+    <details data-tags="sono foco integral">
       <summary>Estresse crônico e eixo do cortisol</summary>
       <p><strong>Como aparece.</strong> Acordar já tenso, atravessar o dia na adrenalina e desabar à noite, ou o contrário: sem energia o dia todo e ligado na hora de dormir.</p>
       <p><strong>O que costuma estar por trás.</strong> Desregulação do eixo do estresse, que interfere em sono, apetite, gordura abdominal, imunidade e hormônios sexuais.</p>
@@ -312,6 +357,56 @@ fbq('track', 'PageView');
   </div>
 </section>
 
+
+<div class="faixa">
+  <div class="wrap">
+    <img src="img/dr-couto-retrato-3.jpg" alt="Dr. José M Couto, médico, CRM-SP 209089" width="900" height="1200" loading="lazy">
+    <div><p>Sintoma não é explicação. É o ponto de partida de uma investigação bem feita.</p><small>Dr. José M Couto · CRM-SP 209089</small></div>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <h2>Como funciona a Consulta Integrativa Online</h2>
+    <h3>Cronograma do atendimento</h3>
+    <svg viewBox="0 0 760 200" width="100%" role="img" aria-label="Cronograma: consulta no dia 0, exames, análise dos exames e retorno até o dia 45" style="display:block;max-width:760px;margin:10px auto">
+      <line x1="40" y1="100" x2="720" y2="100" stroke="#1f4f46" stroke-width="4"/>
+      <rect x="55" y="88" width="440" height="24" rx="12" fill="#c9d9d4"/>
+      <text x="60" y="140" font-size="15" fill="#1b2421">Exames pedidos e realizados (dias 1 a 30)</text>
+      <circle cx="40" cy="100" r="11" fill="#1f4f46"/>
+      <text x="24" y="64" font-size="15" font-weight="700" fill="#1f4f46">Dia 0: consulta de 40 min</text>
+      <circle cx="554" cy="100" r="11" fill="#2e6b5f"/>
+      <text x="500" y="64" font-size="15" font-weight="700" fill="#2e6b5f">Análise dos exames</text>
+      <circle cx="700" cy="100" r="11" fill="#b08a3e"/>
+      <text x="720" y="30" font-size="15" font-weight="700" fill="#1f4f46" text-anchor="end">Dia 45: retorno de 40 min, incluso</text>
+      <text x="720" y="150" font-size="14" fill="#7a2e2e" text-anchor="end">Após o dia 45 sem todos os exames: retorno cobrado, R$ 300,00</text>
+    </svg>
+    <p class="aviso"><strong>Antes da consulta:</strong> cadastro e termo aceitos, questionário preenchido e pagamento identificado. Tenha em mãos um documento com CPF, a lista das medicações em uso, os exames recentes e um lugar tranquilo, com internet estável.</p>
+    <ol class="etapas">
+      <li><strong>Apresentação e cenário de saúde.</strong> Você conta sua história, as queixas atuais e os seus objetivos. O Dr. José M Couto revisa o questionário com você.</li>
+      <li><strong>Pedido de exames.</strong> Você recebe a lista de exames, com preparo e prazo. Os resultados são enviados por este canal, e a análise é feita antes do próximo encontro.</li>
+      <li><strong>Orientações gerais.</strong> Hábitos, medicações em uso e o que observar até o próximo encontro.</li>
+      <li><strong>Agendamento do próximo encontro.</strong> Você escolhe, entre dois horários, o retorno de 40 minutos em até 45 dias. Este é o retorno incluso na consulta.</li>
+      <li><strong>Prazo dos exames.</strong> Se passar de 45 dias sem todos os exames solicitados, o retorno é cobrado à parte (R$ 300,00).</li>
+    </ol>
+    <h3>O que você recebe</h3>
+    <div class="grid">
+      <div class="card"><strong>Leitura do seu cenário</strong><p>Histórico, queixas, objetivos e medicações em uso, revisados com você na consulta.</p></div>
+      <div class="card"><strong>Diagnóstico e prioridades</strong><p>O que é mais importante agora, por que e em que ordem atacar.</p></div>
+      <div class="card"><strong>Pedido de exames com preparo</strong><p>Lista objetiva, com preparo e prazo, quando forem indicados.</p></div>
+      <div class="card"><strong>Análise dos resultados</strong><p>Seus exames analisados antes do retorno, para que o encontro seguinte seja de decisão.</p></div>
+      <div class="card"><strong>Plano de tratamento</strong><p>Etapas, metas e orientações, com resumo enviado pelo canal oficial após a consulta.</p></div>
+      <div class="card"><strong>Retorno de 40 minutos</strong><p>Incluso em até 45 dias, para ajustar o plano com base nos resultados.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<div class="faixa">
+  <div class="wrap">
+    <img src="img/dr-couto-retrato-2.jpg" alt="Dr. José M Couto, médico, CRM-SP 209089" width="900" height="1117" loading="lazy">
+    <div><p>Um plano que você entende é um plano que você consegue seguir.</p><small>Instituto Couto de Medicina Avançada</small></div>
+  </div>
+</div>
 <section>
   <div class="wrap">
     <h2>Escolha a modalidade</h2>
@@ -353,42 +448,6 @@ fbq('track', 'PageView');
       <tr><td>Medicação controlada</td><td>Avaliada caso a caso, pela decisão médica</td><td>Não é disponibilizada nesta modalidade</td></tr>
       <tr><td>Início</td><td>Horário escolhido e pago</td><td>Atendimento imediato, conforme disponibilidade</td></tr>
     </table>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Como funciona a Consulta Integrativa Online</h2>
-    <h3>Cronograma do atendimento</h3>
-    <svg viewBox="0 0 760 200" width="100%" role="img" aria-label="Cronograma: consulta no dia 0, exames, análise dos exames e retorno até o dia 45" style="display:block;max-width:760px;margin:10px auto">
-      <line x1="40" y1="100" x2="720" y2="100" stroke="#1f4f46" stroke-width="4"/>
-      <rect x="55" y="88" width="440" height="24" rx="12" fill="#c9d9d4"/>
-      <text x="60" y="140" font-size="15" fill="#1b2421">Exames pedidos e realizados (dias 1 a 30)</text>
-      <circle cx="40" cy="100" r="11" fill="#1f4f46"/>
-      <text x="24" y="64" font-size="15" font-weight="700" fill="#1f4f46">Dia 0: consulta de 40 min</text>
-      <circle cx="554" cy="100" r="11" fill="#2e6b5f"/>
-      <text x="500" y="64" font-size="15" font-weight="700" fill="#2e6b5f">Análise dos exames</text>
-      <circle cx="700" cy="100" r="11" fill="#b08a3e"/>
-      <text x="720" y="30" font-size="15" font-weight="700" fill="#1f4f46" text-anchor="end">Dia 45: retorno de 40 min, incluso</text>
-      <text x="720" y="150" font-size="14" fill="#7a2e2e" text-anchor="end">Após o dia 45 sem todos os exames: retorno cobrado, R$ 300,00</text>
-    </svg>
-    <p class="aviso"><strong>Antes da consulta:</strong> cadastro e termo aceitos, questionário preenchido e pagamento identificado. Tenha em mãos um documento com CPF, a lista das medicações em uso, os exames recentes e um lugar tranquilo, com internet estável.</p>
-    <ol class="etapas">
-      <li><strong>Apresentação e cenário de saúde.</strong> Você conta sua história, as queixas atuais e os seus objetivos. O Dr. José M Couto revisa o questionário com você.</li>
-      <li><strong>Pedido de exames.</strong> Você recebe a lista de exames, com preparo e prazo. Os resultados são enviados por este canal, e a análise é feita antes do próximo encontro.</li>
-      <li><strong>Orientações gerais.</strong> Hábitos, medicações em uso e o que observar até o próximo encontro.</li>
-      <li><strong>Agendamento do próximo encontro.</strong> Você escolhe, entre dois horários, o retorno de 40 minutos em até 45 dias. Este é o retorno incluso na consulta.</li>
-      <li><strong>Prazo dos exames.</strong> Se passar de 45 dias sem todos os exames solicitados, o retorno é cobrado à parte (R$ 300,00).</li>
-    </ol>
-    <h3>O que você recebe</h3>
-    <div class="grid">
-      <div class="card"><strong>Leitura do seu cenário</strong><p>Histórico, queixas, objetivos e medicações em uso, revisados com você na consulta.</p></div>
-      <div class="card"><strong>Diagnóstico e prioridades</strong><p>O que é mais importante agora, por que e em que ordem atacar.</p></div>
-      <div class="card"><strong>Pedido de exames com preparo</strong><p>Lista objetiva, com preparo e prazo, quando forem indicados.</p></div>
-      <div class="card"><strong>Análise dos resultados</strong><p>Seus exames analisados antes do retorno, para que o encontro seguinte seja de decisão.</p></div>
-      <div class="card"><strong>Plano de tratamento</strong><p>Etapas, metas e orientações, com resumo enviado pelo canal oficial após a consulta.</p></div>
-      <div class="card"><strong>Retorno de 40 minutos</strong><p>Incluso em até 45 dias, para ajustar o plano com base nos resultados.</p></div>
-    </div>
   </div>
 </section>
 
@@ -485,16 +544,8 @@ fbq('track', 'PageView');
 
 <section>
   <div class="wrap">
-    <h2>Sobre o Dr. José M Couto</h2>
+    <h2 id="trajetoria">Formação e trajetória completa</h2>
     <p><strong>José Manuel Couto Junior</strong>, médico, CRM-SP 209089. Conduz pessoalmente cada consulta e define o plano de cuidado. Antes da medicina, construiu uma base em reabilitação e em gestão de saúde, e essa trajetória aparece na forma como cada caso é organizado: avaliação clínica, contexto de vida, metas claras e acompanhamento por indicadores.</p>
-
-    <h3>O que essa trajetória agrega ao seu atendimento</h3>
-    <div class="grid">
-      <div class="card"><strong>Base clínica com foco em metabolismo e envelhecimento</strong><p>Graduação em Medicina, com pós-graduações em Endocrinologia e Metabologia e em Geriatria. Esses temas tratam de energia, hormônios, composição corporal e saúde ao longo da vida.</p></div>
-      <div class="card"><strong>Visão integrativa do paciente</strong><p>Formação em Medicina Integrativa, com o paciente avaliado como um todo: rotina, sono, alimentação, atividade física e histórico, além dos sintomas e dos exames.</p></div>
-      <div class="card"><strong>Olhar de gestão sobre o plano</strong><p>MBA Executivo em Saúde e MBA em Gestão com ênfase em Finanças, Controladoria e Auditoria, este último em andamento. Esse olhar organiza prioridades, prazos e custos do tratamento, para que o plano seja realista.</p></div>
-      <div class="card"><strong>Base em reabilitação</strong><p>Graduação em Fisioterapia pela UFRJ, área da saúde voltada à reabilitação física, que orienta a atenção ao movimento, à capacidade funcional e à recuperação.</p></div>
-    </div>
 
     <h3>Formação acadêmica</h3>
     <ul>
@@ -674,6 +725,34 @@ function confirmar(){
     .finally(function(){
       btn.textContent = 'Confirmar e seguir para o pagamento'; verificar();
     });
+}
+
+function filtrarQuadro(btn){
+  var tag = btn.getAttribute('data-tag');
+  var jaAtivo = btn.getAttribute('aria-pressed') === 'true';
+  var botoes = document.querySelectorAll('.filtro button');
+  for (var i = 0; i < botoes.length; i++) botoes[i].setAttribute('aria-pressed', 'false');
+  var quadros = document.querySelectorAll('#condicoes details');
+  var titulos = document.querySelectorAll('#condicoes h3, #condicoes .eixo-intro');
+  var aviso = document.getElementById('filtro-aviso');
+  if (tag === 'todos' || jaAtivo) {
+    document.querySelector('.filtro button[data-tag="todos"]').setAttribute('aria-pressed', 'true');
+    for (var j = 0; j < quadros.length; j++) { quadros[j].hidden = false; quadros[j].open = false; }
+    for (var k = 0; k < titulos.length; k++) titulos[k].hidden = false;
+    aviso.textContent = 'Toque no que mais incomoda e a lista se ajusta ao seu caso.';
+    return;
+  }
+  btn.setAttribute('aria-pressed', 'true');
+  for (var m = 0; m < titulos.length; m++) titulos[m].hidden = true;
+  var achados = 0;
+  for (var n = 0; n < quadros.length; n++) {
+    var lista = ' ' + (quadros[n].getAttribute('data-tags') || '') + ' ';
+    var bate = lista.indexOf(' ' + tag + ' ') >= 0;
+    quadros[n].hidden = !bate;
+    quadros[n].open = bate && achados === 0;
+    if (bate) achados++;
+  }
+  aviso.textContent = achados + (achados === 1 ? ' quadro relacionado. ' : ' quadros relacionados. ') + 'Toque de novo no mesmo botão para ver a lista inteira.';
 }
 
 gerarHorarios();
