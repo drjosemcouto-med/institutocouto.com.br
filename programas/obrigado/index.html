@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pedido confirmado | Programas MEDGROWTH</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--carvao:#12110e;--verde:#1f4f46;--verde2:#2a6558;--ouro:#b08a3e;--ouro2:#c9a24b;--txt:#1b2421;--claro:#f3f7f5;--borda:#d7dedb}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--txt);background:#fff;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topo{background:var(--carvao);color:#fff;padding:11px 0;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;font-weight:700}
+.topo b{color:var(--ouro2)}
+.hero{background:var(--carvao);color:#fff;padding:50px 0 46px;background-image:radial-gradient(ellipse at 20% 0%,#24463e 0%,#12110e 70%)}
+.eyebrow{color:var(--ouro2);font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;margin-bottom:16px}
+.hero h1{font-size:40px;line-height:1.14;font-weight:800;letter-spacing:-.5px;margin-bottom:18px}
+.hero h1 .g{color:var(--ouro2)}
+.hero .sub{font-size:20px;color:#cfdcd7;line-height:1.5}
+.selo{margin-top:26px;font-size:14px;color:#9fb3ac;border-left:3px solid var(--ouro);padding-left:14px}
+.sec{padding:46px 0;border-bottom:1px solid var(--borda)}
+.sec.alt{background:var(--claro)}
+h2{font-size:29px;color:var(--verde);line-height:1.2;margin-bottom:18px;font-weight:800;letter-spacing:-.3px}
+h2 .g{color:var(--ouro)}
+h3{font-size:20px;color:var(--verde);margin-bottom:6px}
+p{margin-bottom:15px}
+.falas{list-style:none;margin:18px 0}
+.falas li{border-left:3px solid var(--ouro);padding:8px 0 8px 18px;margin-bottom:13px;font-style:italic;color:#3a4a45}
+.card{background:#fff;border:1px solid var(--borda);border-left:4px solid var(--ouro);padding:20px 22px;margin:14px 0;border-radius:3px}
+.card b{color:var(--verde)}
+.mods{list-style:none;counter-reset:m}
+.mods li{counter-increment:m;position:relative;padding:12px 0 12px 54px;border-bottom:1px solid var(--borda)}
+.mods li:before{content:counter(m,decimal-leading-zero);position:absolute;left:0;top:14px;color:var(--ouro);font-weight:800;font-size:15px;font-family:Georgia,serif}
+.mods li b{color:var(--verde);display:block}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:620px){.quad{grid-template-columns:1fr}.hero h1{font-size:31px}}
+.quad div{background:#fff;border:1px solid var(--borda);padding:18px;border-radius:3px}
+.quad h4{color:var(--verde);margin-bottom:8px;font-size:17px}
+.quad ul{list-style:none}
+.quad li{padding:5px 0 5px 20px;position:relative;font-size:16.5px}
+.quad li:before{position:absolute;left:0;top:5px;font-weight:800}
+.sim li:before{content:"✓";color:var(--verde)}
+.nao li:before{content:"×";color:#b4483c}
+.oferta{background:var(--verde);color:#fff;padding:40px 0}
+.oferta h2{color:#fff}
+.oferta .inc{list-style:none;margin:18px 0}
+.oferta .inc li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid rgba(255,255,255,.14)}
+.oferta .inc li:before{content:"✓";position:absolute;left:0;color:var(--ouro2);font-weight:800}
+.preco{font-size:44px;font-weight:800;margin:18px 0 4px}
+.preco small{font-size:17px;font-weight:400;color:#cfdcd7;display:block;margin-top:4px}
+.cta{display:inline-block;background:var(--ouro);color:#12110e;text-decoration:none;padding:19px 40px;border-radius:3px;font-weight:800;font-size:19px;margin-top:20px}
+.cta:hover{background:var(--ouro2)}
+.autor{display:flex;gap:20px;align-items:flex-start}
+.autor .t{flex:1}
+.faq dt{font-weight:700;color:var(--verde);margin-top:18px}
+.faq dd{margin-left:0}
+.ups{background:#fff;border:1px solid var(--borda);border-left:4px solid var(--ouro);padding:24px 26px;border-radius:3px;margin-top:30px}
+.ups h4{font-size:20px;margin-bottom:8px}
+.ups p{font-size:16.5px;margin-bottom:12px}
+.ups a{color:var(--verde);font-weight:800;text-decoration:none;border-bottom:2px solid var(--ouro)}
+.rod{background:var(--carvao);color:#9fb3ac;padding:34px 0;font-size:14px;line-height:1.6}
+.rod b{color:#fff}
+
+.ups{background:#fff;border:1px solid var(--borda);border-left:4px solid var(--ouro);padding:24px 26px;border-radius:3px;margin-top:26px}
+.ups h4{font-size:20px;margin-bottom:8px}
+.num{counter-reset:p}
+.num li{list-style:none;position:relative;padding-left:46px;margin-bottom:16px;font-size:17px}
+.num li:before{counter-increment:p;content:counter(p);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--verde);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<div class="topo">DR. JOSÉ M COUTO &nbsp;·&nbsp; CRM-SP 209089 &nbsp;·&nbsp; <b>MEDGROWTH</b></div>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Pedido confirmado</div>
+<h1>Seu material já está <span class="g">a caminho do seu e-mail.</span></h1>
+<p class="sub">Chega em alguns minutos, com os PDFs e as planilhas de trabalho. Se não aparecer, vale olhar o spam e as abas secundárias do seu e-mail antes de qualquer coisa.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Por onde começar</h2>
+<ol class="num">
+<li><b>Abra a planilha antes do PDF.</b> Ela diz exatamente quais números você vai precisar levantar. Saber disso antes de ler poupa uma semana.</li>
+<li><b>Levante a linha de base.</b> Nenhuma mudança antes de ter os números de hoje. Medir primeiro é o que separa decisão de palpite.</li>
+<li><b>Reserve duas horas na semana.</b> O cronograma é desenhado para esse ritmo. Quem tenta fazer tudo num fim de semana não termina.</li>
+<li><b>Anote a primeira decisão por escrito.</b> Uma por semana. É o rito que mantém o sistema vivo depois que o entusiasmo passa.</li>
+</ol>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>O encontro ao vivo</h2>
+<p>Cada turma tem um encontro ao vivo com o Dr. Couto, para resolver o seu caso com os seus números na mão. A data é enviada por e-mail aos participantes. Vale chegar com a linha de base já levantada: é o que transforma a conversa de genérica em útil.</p>
+<div class="ups">
+<h4>Dúvida sobre o material ou sobre o acesso</h4>
+<p style="margin-bottom:12px">Fale com a nossa equipe pelo WhatsApp e resolvemos rápido.</p>
+<a class="cta" href="https://wa.me/5512991843887?text=Ol%C3%A1%21%20Acabei%20de%20adquirir%20um%20programa%20MEDGROWTH%20e%20tenho%20uma%20d%C3%BAvida.">Falar pelo WhatsApp</a>
+</div>
+</div></section>
+
+<footer class="rod"><div class="wrap">
+<p><b>Instituto Couto de Medicina Avançada</b> · Dr. José M Couto · CRM-SP 209089</p>
+<p style="margin-top:12px">Material de gestão e negócios dirigido a profissionais e proprietários de clínica. Não é orientação clínica e não substitui assessoria jurídica, contábil ou regulatória própria. Não há promessa de resultado financeiro: o que se entrega é método, ferramenta e acompanhamento ao vivo.</p>
+</div></footer></body></html>
