@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atendimento que Converte | Dr. José M Couto</title>
+<meta name="description" content="O sistema de conversa que transforma contato em agenda: blocos, árvores de decisão, objeções e auditoria.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--carvao:#12110e;--verde:#1f4f46;--verde2:#2a6558;--ouro:#b08a3e;--ouro2:#c9a24b;--txt:#1b2421;--claro:#f3f7f5;--borda:#d7dedb}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--txt);background:#fff;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topo{background:var(--carvao);color:#fff;padding:11px 0;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;font-weight:700}
+.topo b{color:var(--ouro2)}
+.hero{background:var(--carvao);color:#fff;padding:50px 0 46px;background-image:radial-gradient(ellipse at 20% 0%,#24463e 0%,#12110e 70%)}
+.eyebrow{color:var(--ouro2);font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;margin-bottom:16px}
+.hero h1{font-size:40px;line-height:1.14;font-weight:800;letter-spacing:-.5px;margin-bottom:18px}
+.hero h1 .g{color:var(--ouro2)}
+.hero .sub{font-size:20px;color:#cfdcd7;line-height:1.5}
+.selo{margin-top:26px;font-size:14px;color:#9fb3ac;border-left:3px solid var(--ouro);padding-left:14px}
+.sec{padding:46px 0;border-bottom:1px solid var(--borda)}
+.sec.alt{background:var(--claro)}
+h2{font-size:29px;color:var(--verde);line-height:1.2;margin-bottom:18px;font-weight:800;letter-spacing:-.3px}
+h2 .g{color:var(--ouro)}
+h3{font-size:20px;color:var(--verde);margin-bottom:6px}
+p{margin-bottom:15px}
+.falas{list-style:none;margin:18px 0}
+.falas li{border-left:3px solid var(--ouro);padding:8px 0 8px 18px;margin-bottom:13px;font-style:italic;color:#3a4a45}
+.card{background:#fff;border:1px solid var(--borda);border-left:4px solid var(--ouro);padding:20px 22px;margin:14px 0;border-radius:3px}
+.card b{color:var(--verde)}
+.mods{list-style:none;counter-reset:m}
+.mods li{counter-increment:m;position:relative;padding:12px 0 12px 54px;border-bottom:1px solid var(--borda)}
+.mods li:before{content:counter(m,decimal-leading-zero);position:absolute;left:0;top:14px;color:var(--ouro);font-weight:800;font-size:15px;font-family:Georgia,serif}
+.mods li b{color:var(--verde);display:block}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:620px){.quad{grid-template-columns:1fr}.hero h1{font-size:31px}}
+.quad div{background:#fff;border:1px solid var(--borda);padding:18px;border-radius:3px}
+.quad h4{color:var(--verde);margin-bottom:8px;font-size:17px}
+.quad ul{list-style:none}
+.quad li{padding:5px 0 5px 20px;position:relative;font-size:16.5px}
+.quad li:before{position:absolute;left:0;top:5px;font-weight:800}
+.sim li:before{content:"✓";color:var(--verde)}
+.nao li:before{content:"×";color:#b4483c}
+.oferta{background:var(--verde);color:#fff;padding:40px 0}
+.oferta h2{color:#fff}
+.oferta .inc{list-style:none;margin:18px 0}
+.oferta .inc li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid rgba(255,255,255,.14)}
+.oferta .inc li:before{content:"✓";position:absolute;left:0;color:var(--ouro2);font-weight:800}
+.preco{font-size:44px;font-weight:800;margin:18px 0 4px}
+.preco small{font-size:17px;font-weight:400;color:#cfdcd7;display:block;margin-top:4px}
+.cta{display:inline-block;background:var(--ouro);color:#12110e;text-decoration:none;padding:19px 40px;border-radius:3px;font-weight:800;font-size:19px;margin-top:20px}
+.cta:hover{background:var(--ouro2)}
+.autor{display:flex;gap:20px;align-items:flex-start}
+.autor .t{flex:1}
+.faq dt{font-weight:700;color:var(--verde);margin-top:18px}
+.faq dd{margin-left:0}
+.rod{background:var(--carvao);color:#9fb3ac;padding:34px 0;font-size:14px;line-height:1.6}
+.rod b{color:#fff}
+</style></head><body>
+<div class="topo">DR. JOSÉ M COUTO &nbsp;·&nbsp; CRM-SP 209089 &nbsp;·&nbsp; <b>MEDGROWTH</b></div>
+
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Programa 04 · MEDGROWTH</div>
+<h1>O gargalo não é o lead. <span class="g">É a conversa.</span></h1>
+<p class="sub">A maior parte do dinheiro que uma clínica perde não some no marketing. Some entre a primeira mensagem do paciente e o horário confirmado.</p>
+<p class="selo">Material de gestão para profissionais e proprietários de clínica. Não é orientação clínica e não trata de conduta médica.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Se isso soa familiar</h2>
+<ul class="falas"><li>Chega gente, mas pouca coisa vira agendamento.</li><li>A equipe responde certo e mesmo assim o lead some.</li><li>Quando o paciente pergunta o preço, a conversa morre ali.</li><li>Cada pessoa da equipe atende de um jeito diferente.</li></ul>
+<p>É um trecho curto, de poucas mensagens, que quase nunca é desenhado, quase nunca é medido e quase sempre é delegado a quem tem menos preparo e mais tarefas.</p><p>Lead caro entra, conversa morna acontece, o lead some, e alguém sugere comprar mais lead. O ciclo se repete porque o problema está num lugar que ninguém olha.</p>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>O que este programa <span class="g">resolve</span></h2>
+<p>Este programa não entrega script. Script rígido é o que cria o tom de robô, não o que conserta.</p><p>Entrega um sistema: cinco blocos com objetivo e critério de avanço, árvores de decisão para o que foge do roteiro, banco de objeções com a causa por trás de cada frase, e as regras de naturalidade que derrubam os quatro sinais de conversa mecânica. Vale para equipe humana e para assistente virtual.</p>
+<div class="card"><b>O que não é auditado regride em oito semanas.</b><br>Sempre. Por isso o programa termina em rito, não em treinamento.</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Os <span class="g">módulos</span></h2>
+<ul class="mods"><li><b>Por que a conversa falha</b>Quatro causas, em ordem de frequência, e a que mais custa caro.</li><li><b>A anatomia da conversa</b>Cinco blocos, cada um com objetivo e critério de avanço.</li><li><b>Árvores de decisão</b>Ideal, morno, objeção, silêncio e fora do esperado, mais os ramos clínico e sintoma.</li><li><b>Naturalidade</b>Os quatro sinais de conversa mecânica, com antídoto, e o teste de doze pontos.</li><li><b>Objeções</b>O método em cinco passos e o banco das dez objeções mais comuns.</li><li><b>A objeção financeira em camadas</b>Seis camadas e cinco estruturas de sondagem, sem pressão e sem abatimento de preço.</li><li><b>Agendamento</b>Dois horários, nunca lista, e a mecânica de confirmação do compromisso.</li><li><b>Resgate e reativação</b>O padrão de quatro passos e os limites que protegem a base.</li><li><b>Auditoria e aprendizado</b>As seis perguntas por conversa e o ciclo que transforma erro em regra.</li><li><b>Treinar equipe e assistente virtual</b>O que nunca se delega, e a escada de autonomia por tipo de mensagem.</li></ul>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>Para quem <span class="g">é</span>, e para quem não é</h2>
+<div class="quad">
+<div><h4>É para você se</h4><ul class="sim"><li>Tem equipe atendendo paciente por mensagem</li><li>Investe em mídia e sente que a conversa desperdiça</li><li>Quer padronizar sem robotizar</li><li>Usa ou pretende usar assistente virtual no atendimento</li></ul></div>
+<div><h4>Não é para você se</h4><ul class="nao"><li>Você procura textos prontos para copiar e colar</li><li>Quer técnica de pressão ou de urgência fabricada</li><li>Espera que o programa autorize a equipe a orientar caso clínico</li></ul></div>
+</div>
+</div></section>
+
+<section class="oferta"><div class="wrap">
+<h2>O que você recebe</h2>
+<ul class="inc"><li>Programa completo em PDF, escrito para ser aplicado, não para ser arquivado</li><li>Planilha de trabalho com fórmulas prontas, para preencher com os seus números</li><li>Um encontro ao vivo por turma, com o Dr. Couto, para resolver o seu caso</li><li>Acesso imediato ao material por e-mail após a confirmação do pagamento</li><li>Auditoria de Atendimento com três abas: auditoria de conversas, indicadores e as vinte perguntas</li></ul>
+<div class="preco">R$ 1.997<small>ou 12x de R$ 206,80 no cartão</small></div>
+<a class="cta" href="#">Quero participar</a>
+<p style="margin-top:16px;font-size:15px;color:#cfdcd7">Pagamento pela Eduzz. Acesso ao material enviado por e-mail logo após a confirmação. Data do encontro ao vivo informada por e-mail aos participantes da turma.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Quem <span class="g">assina</span></h2>
+<div class="autor"><div class="t">
+<p><b>Dr. José M Couto</b>, CRM-SP 209089. Médico, fundador e diretor médico do Instituto Couto de Medicina Avançada, em São José dos Campos. MBA executivo pela FGV e autor de <i>Ascensão em Camadas</i>.</p>
+<p>Conduz a MEDGROWTH, iniciativa de formação de médicos empreendedores, e constrói há anos os métodos de gestão que organizam a própria clínica: custeio por hora médica, política de agenda, sistema de atendimento e auditoria regulatória. É esse material que está aqui, escrito para ser aplicado por quem tem clínica.</p>
+</div></div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>Perguntas <span class="g">frequentes</span></h2>
+<dl class="faq"><dt>Serve se quem atende sou eu mesmo?</dt><dd>Serve, e fica mais rápido de aplicar. O sistema é o mesmo; o que muda é quem executa.</dd><dt>Funciona para assistente virtual?</dt><dd>Sim, e o programa tem um módulo específico, incluindo a escada de autonomia por tipo de mensagem e o que nunca se delega.</dd><dt>Os textos podem ser copiados?</dt><dd>São ilustração de princípio, para adaptar ao seu tom. Copiados literalmente, soam exatamente como o problema que o programa resolve.</dd><dt>Isso aumenta minha conversão?</dt><dd>Não há promessa de número. O programa entrega o sistema e o rito de auditoria; o resultado depende da sua execução.</dd><dt>O encontro ao vivo é individual?</dt><dd>É em turma, com o Dr. Couto. A data é informada por e-mail aos participantes.</dd></dl>
+</div></section>
+
+<footer class="rod"><div class="wrap">
+<p><b>Instituto Couto de Medicina Avançada</b> · Dr. José M Couto · CRM-SP 209089</p>
+<p>Av. São João, 2375, sala 902, Ed. Helbor Offices, Jardim das Colinas, São José dos Campos, SP</p>
+<p style="margin-top:12px">Material de gestão e negócios dirigido a profissionais e proprietários de clínica. Não é orientação clínica, não trata de conduta médica e não substitui assessoria jurídica, contábil ou regulatória própria. Normas de conselho, normas sanitárias e políticas de plataforma mudam: confirme a redação vigente na fonte oficial antes de decidir. Não há promessa de resultado financeiro: o que se entrega é método, ferramenta e acompanhamento ao vivo.</p>
+</div></footer>
+</body></html>

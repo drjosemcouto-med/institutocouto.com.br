@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Precificação e Margem para Clínicas | Dr. José M Couto</title>
+<meta name="description" content="Método para medir quanto sobra de cada hora médica e decidir o mix da clínica com número, não com impressão.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--carvao:#12110e;--verde:#1f4f46;--verde2:#2a6558;--ouro:#b08a3e;--ouro2:#c9a24b;--txt:#1b2421;--claro:#f3f7f5;--borda:#d7dedb}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--txt);background:#fff;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.topo{background:var(--carvao);color:#fff;padding:11px 0;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;font-weight:700}
+.topo b{color:var(--ouro2)}
+.hero{background:var(--carvao);color:#fff;padding:50px 0 46px;background-image:radial-gradient(ellipse at 20% 0%,#24463e 0%,#12110e 70%)}
+.eyebrow{color:var(--ouro2);font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;margin-bottom:16px}
+.hero h1{font-size:40px;line-height:1.14;font-weight:800;letter-spacing:-.5px;margin-bottom:18px}
+.hero h1 .g{color:var(--ouro2)}
+.hero .sub{font-size:20px;color:#cfdcd7;line-height:1.5}
+.selo{margin-top:26px;font-size:14px;color:#9fb3ac;border-left:3px solid var(--ouro);padding-left:14px}
+.sec{padding:46px 0;border-bottom:1px solid var(--borda)}
+.sec.alt{background:var(--claro)}
+h2{font-size:29px;color:var(--verde);line-height:1.2;margin-bottom:18px;font-weight:800;letter-spacing:-.3px}
+h2 .g{color:var(--ouro)}
+h3{font-size:20px;color:var(--verde);margin-bottom:6px}
+p{margin-bottom:15px}
+.falas{list-style:none;margin:18px 0}
+.falas li{border-left:3px solid var(--ouro);padding:8px 0 8px 18px;margin-bottom:13px;font-style:italic;color:#3a4a45}
+.card{background:#fff;border:1px solid var(--borda);border-left:4px solid var(--ouro);padding:20px 22px;margin:14px 0;border-radius:3px}
+.card b{color:var(--verde)}
+.mods{list-style:none;counter-reset:m}
+.mods li{counter-increment:m;position:relative;padding:12px 0 12px 54px;border-bottom:1px solid var(--borda)}
+.mods li:before{content:counter(m,decimal-leading-zero);position:absolute;left:0;top:14px;color:var(--ouro);font-weight:800;font-size:15px;font-family:Georgia,serif}
+.mods li b{color:var(--verde);display:block}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:620px){.quad{grid-template-columns:1fr}.hero h1{font-size:31px}}
+.quad div{background:#fff;border:1px solid var(--borda);padding:18px;border-radius:3px}
+.quad h4{color:var(--verde);margin-bottom:8px;font-size:17px}
+.quad ul{list-style:none}
+.quad li{padding:5px 0 5px 20px;position:relative;font-size:16.5px}
+.quad li:before{position:absolute;left:0;top:5px;font-weight:800}
+.sim li:before{content:"✓";color:var(--verde)}
+.nao li:before{content:"×";color:#b4483c}
+.oferta{background:var(--verde);color:#fff;padding:40px 0}
+.oferta h2{color:#fff}
+.oferta .inc{list-style:none;margin:18px 0}
+.oferta .inc li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid rgba(255,255,255,.14)}
+.oferta .inc li:before{content:"✓";position:absolute;left:0;color:var(--ouro2);font-weight:800}
+.preco{font-size:44px;font-weight:800;margin:18px 0 4px}
+.preco small{font-size:17px;font-weight:400;color:#cfdcd7;display:block;margin-top:4px}
+.cta{display:inline-block;background:var(--ouro);color:#12110e;text-decoration:none;padding:19px 40px;border-radius:3px;font-weight:800;font-size:19px;margin-top:20px}
+.cta:hover{background:var(--ouro2)}
+.autor{display:flex;gap:20px;align-items:flex-start}
+.autor .t{flex:1}
+.faq dt{font-weight:700;color:var(--verde);margin-top:18px}
+.faq dd{margin-left:0}
+.rod{background:var(--carvao);color:#9fb3ac;padding:34px 0;font-size:14px;line-height:1.6}
+.rod b{color:#fff}
+</style></head><body>
+<div class="topo">DR. JOSÉ M COUTO &nbsp;·&nbsp; CRM-SP 209089 &nbsp;·&nbsp; <b>MEDGROWTH</b></div>
+
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Programa 01 · MEDGROWTH</div>
+<h1>Você sabe quanto cobra. <span class="g">Sabe quanto sobra?</span></h1>
+<p class="sub">Duas clínicas com a mesma tabela e o mesmo faturamento podem ter resultados opostos. A diferença quase nunca está no preço: está em qual procedimento ocupou a agenda.</p>
+<p class="selo">Material de gestão para profissionais e proprietários de clínica. Não é orientação clínica e não trata de conduta médica.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Se isso soa familiar</h2>
+<ul class="falas"><li>Faturei mais este mês e sobrou menos.</li><li>Meu procedimento mais caro é o que me dá menos tempo livre.</li><li>Nunca parei para calcular o custo real de cada coisa que vendo.</li><li>Quando o paciente pede abatimento, eu não sei o quanto estou cedendo.</li></ul>
+<p>A conversa sobre preço em clínica quase sempre começa olhando para fora: o que o concorrente cobra, o que o mercado aceita. Isso dá um teto de percepção e não responde à pergunta que decide se o negócio vive: cada hora que você vende cobre o que ela custa e ainda sobra?</p><p>Um procedimento de quatro mil reais que ocupa um turno inteiro pode render menos por hora do que uma aplicação de seiscentos reais que consome oito minutos de médico. O ticket engana porque é visível todo dia. O tempo não é.</p>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>O que este programa <span class="g">resolve</span></h2>
+<p>Este programa troca o critério de decisão. Sai o ticket, entra a margem por hora médica, que é o único recurso que a clínica não consegue fabricar.</p><p>Você vai custear cada serviço em cinco camadas, medir o tempo real de médico de cada um, montar o ranking, calcular o teto de faturamento da estrutura atual e decidir o mix com aritmética. No fim, uma página com a decisão escrita: o que ganha agenda, o que perde, o que sai do catálogo.</p>
+<div class="card"><b>A clínica não é limitada por demanda nem por capital.</b><br>É limitada por hora médica. Toda decisão de preço e de mix precisa passar por essa restrição.</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Os <span class="g">módulos</span></h2>
+<ul class="mods"><li><b>O preço quase sempre está errado</b>E quase nunca pelo motivo que se imagina.</li><li><b>Custeio em cinco camadas</b>Insumo com perda, equipe, sala, depreciação, taxa, imposto e provisão de pós.</li><li><b>A margem se mede por hora</b>Minutos de médico, não minutos de sessão. A distinção que muda o ranking inteiro.</li><li><b>Capacidade real do mês</b>Quantas horas existem de verdade, depois do tempo não vendável.</li><li><b>Mix: onde a hora vai primeiro</b>Motor, Porta, Teto e Peso, com a conta que justifica tirar algo do catálogo.</li><li><b>Da margem ao preço</b>Os quatro pisos, a fórmula que resolve a circularidade de taxa e imposto.</li><li><b>O que sobra de verdade</b>Meios de pagamento, quem paga o juro do parcelamento, ponto de equilíbrio em horas.</li><li><b>Reajuste</b>Quando, quanto, e a conta de quanto volume você pode perder e ainda ganhar.</li><li><b>Onze erros que destroem margem</b>Em ordem de frequência, com o antídoto de cada um.</li><li><b>Implantação em 90 dias</b>Cronograma com entregas verificáveis e o painel de seis números.</li></ul>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>Para quem <span class="g">é</span>, e para quem não é</h2>
+<div class="quad">
+<div><h4>É para você se</h4><ul class="sim"><li>Você é dono ou sócio de clínica e decide preço</li><li>Sente que fatura bem e sobra pouco</li><li>Quer parar de decidir mix por intuição</li><li>Está pensando em contratar outro médico e não sabe se é a hora</li></ul></div>
+<div><h4>Não é para você se</h4><ul class="nao"><li>Você procura tabela pronta de preços para copiar</li><li>Quer uma fórmula de aumentar preço sem medir nada</li><li>Espera orientação clínica: isto é material de gestão</li></ul></div>
+</div>
+</div></section>
+
+<section class="oferta"><div class="wrap">
+<h2>O que você recebe</h2>
+<ul class="inc"><li>Programa completo em PDF, escrito para ser aplicado, não para ser arquivado</li><li>Planilha de trabalho com fórmulas prontas, para preencher com os seus números</li><li>Um encontro ao vivo por turma, com o Dr. Couto, para resolver o seu caso</li><li>Acesso imediato ao material por e-mail após a confirmação do pagamento</li><li>Planilha de Custeio e Margem com quatro abas: custeio, capacidade, mix e ponto de equilíbrio</li></ul>
+<div class="preco">R$ 1.497<small>ou 12x de R$ 155,02 no cartão</small></div>
+<a class="cta" href="#">Quero participar</a>
+<p style="margin-top:16px;font-size:15px;color:#cfdcd7">Pagamento pela Eduzz. Acesso ao material enviado por e-mail logo após a confirmação. Data do encontro ao vivo informada por e-mail aos participantes da turma.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Quem <span class="g">assina</span></h2>
+<div class="autor"><div class="t">
+<p><b>Dr. José M Couto</b>, CRM-SP 209089. Médico, fundador e diretor médico do Instituto Couto de Medicina Avançada, em São José dos Campos. MBA executivo pela FGV e autor de <i>Ascensão em Camadas</i>.</p>
+<p>Conduz a MEDGROWTH, iniciativa de formação de médicos empreendedores, e constrói há anos os métodos de gestão que organizam a própria clínica: custeio por hora médica, política de agenda, sistema de atendimento e auditoria regulatória. É esse material que está aqui, escrito para ser aplicado por quem tem clínica.</p>
+</div></div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>Perguntas <span class="g">frequentes</span></h2>
+<dl class="faq"><dt>Serve para clínica pequena?</dt><dd>Serve, e costuma ser onde o método muda mais coisa, porque cada hora pesa proporcionalmente mais.</dd><dt>Preciso saber Excel?</dt><dd>Não. A planilha já vem com as fórmulas prontas. Você preenche as células amarelas e lê o resultado.</dd><dt>Quanto tempo leva para aplicar?</dt><dd>O cronograma é de 90 dias, com cerca de duas horas por semana. A primeira leitura do ranking costuma sair em duas semanas.</dd><dt>O encontro ao vivo é individual?</dt><dd>É em turma, com o Dr. Couto. A data é informada por e-mail aos participantes.</dd><dt>Isso promete aumentar meu faturamento?</dt><dd>Não. O que se entrega é método, ferramenta e acompanhamento. O resultado depende dos seus números e da sua execução.</dd></dl>
+</div></section>
+
+<footer class="rod"><div class="wrap">
+<p><b>Instituto Couto de Medicina Avançada</b> · Dr. José M Couto · CRM-SP 209089</p>
+<p>Av. São João, 2375, sala 902, Ed. Helbor Offices, Jardim das Colinas, São José dos Campos, SP</p>
+<p style="margin-top:12px">Material de gestão e negócios dirigido a profissionais e proprietários de clínica. Não é orientação clínica, não trata de conduta médica e não substitui assessoria jurídica, contábil ou regulatória própria. Normas de conselho, normas sanitárias e políticas de plataforma mudam: confirme a redação vigente na fonte oficial antes de decidir. Não há promessa de resultado financeiro: o que se entrega é método, ferramenta e acompanhamento ao vivo.</p>
+</div></footer>
+</body></html>
