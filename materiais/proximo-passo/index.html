@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Seu material est&aacute; a caminho | Dr. Jos&eacute; M Couto</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--verde:#1f4f46;--verde2:#2e6b5f;--ouro:#b08a3e;--ouro2:#c9a24b;--txt:#1b2421;--claro:#f3f7f5;--borda:#cfdcd7;--carvao:#12110e}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--txt);background:#fff;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+h1,h2,h3,.disp{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.16}
+a{color:inherit}
+.topo{background:var(--carvao);color:#fff;padding:11px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-align:center;font-weight:700}
+.topo b{color:var(--ouro2);font-weight:700}
+.hero{background:var(--verde);color:#fff;padding:46px 0 42px}
+.eyebrow{color:var(--ouro2);font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;margin-bottom:18px}
+.hero h1{font-size:40px;color:#fff;margin-bottom:16px}
+.hero .sub{font-size:20px;color:#d9e8e3;line-height:1.5}
+.hero .selo{margin-top:26px;font-size:15px;color:#a9c4bd;border-top:1px solid #35665c;padding-top:16px}
+.sec{padding:46px 0}
+.sec.alt{background:var(--claro)}
+h2{font-size:30px;color:var(--verde);margin-bottom:18px}
+h2 .g{color:var(--ouro)}
+p{margin-bottom:15px}
+.falas{list-style:none;margin:22px 0}
+.falas li{border-left:3px solid var(--ouro);padding:9px 0 9px 18px;margin-bottom:14px;font-style:italic;color:#3a4a45;font-size:18.5px}
+.num{list-style:none;counter-reset:n}
+.num li{counter-increment:n;position:relative;padding-left:46px;margin-bottom:17px}
+.num li:before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:2px;color:var(--ouro);font-weight:800;font-size:14px;letter-spacing:.08em;font-family:Georgia,serif}
+.num li b{color:var(--verde)}
+.faixa{background:var(--carvao);color:#fff;padding:52px 0;border-top:3px solid var(--ouro);border-bottom:3px solid var(--ouro)}
+.faixa p{font-family:Georgia,serif;font-size:27px;line-height:1.35;margin:0}
+.faixa .q{color:var(--ouro2)}
+.autor{display:flex;gap:22px;align-items:flex-start}
+.autor img{width:132px;height:auto;border-radius:12px;border:2px solid var(--borda);flex:0 0 132px}
+.autor .n{font-family:Georgia,serif;font-size:25px;color:var(--verde);font-weight:700}
+.autor .c{color:var(--ouro);font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;margin:4px 0 10px}
+.autor ul{list-style:none;font-size:16px;color:#46534f}
+.autor ul li{padding-left:16px;position:relative;margin-bottom:4px}
+.autor ul li:before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;background:var(--ouro);border-radius:50%}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.col h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;font-family:inherit;font-weight:800}
+.col.sim h3{color:var(--verde)}
+.col.nao h3{color:#8d8679}
+.col ul{list-style:none}
+.col li{padding-left:24px;position:relative;margin-bottom:11px;font-size:17px}
+.col.sim li:before{content:"";position:absolute;left:0;top:7px;width:12px;height:3px;background:var(--ouro)}
+.col.sim li:after{content:"";position:absolute;left:4px;top:3px;width:3px;height:11px;background:var(--ouro)}
+.col.nao li{color:#6e7873}
+.col.nao li:before{content:"";position:absolute;left:0;top:11px;width:13px;height:2px;background:#b9b3a6}
+.rec{border:1px solid var(--borda);border-radius:12px;padding:22px;margin-bottom:14px;background:#fff}
+.rec .t{font-weight:800;color:var(--verde);font-size:18px;margin-bottom:4px}
+.rec .d{font-size:16.5px;color:#4b5853}
+.bump{border:2px dashed var(--ouro);background:#fffaf0;border-radius:14px;padding:24px;margin:28px 0}
+.bump .lab{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);font-weight:800;margin-bottom:12px}
+.bump .lin{display:flex;gap:14px;align-items:flex-start}
+.bump .box{flex:0 0 26px;width:26px;height:26px;border:2.5px solid var(--ouro);border-radius:5px;margin-top:3px;position:relative}
+.bump .box:after{content:"";position:absolute;left:7px;top:2px;width:7px;height:13px;border:solid var(--ouro);border-width:0 3px 3px 0;transform:rotate(42deg)}
+.bump .t{font-weight:800;font-size:19px;color:var(--verde);margin-bottom:5px}
+.bump .d{font-size:17px;color:#4b5853}
+.bump .p{margin-top:12px;font-size:15px;color:var(--ouro);font-weight:800;letter-spacing:.04em}
+.oferta{background:var(--verde);color:#fff;border-radius:16px;padding:34px 26px;text-align:center}
+.oferta .pr{font-family:Georgia,serif;font-size:50px;color:#fff;line-height:1}
+.oferta .pr small{font-size:20px;color:#bcd4ce}
+.oferta .obs{color:#bcd4ce;font-size:16px;margin-top:10px}
+.cta{display:block;background:var(--ouro2);color:var(--carvao);text-decoration:none;font-weight:800;font-size:19px;letter-spacing:.06em;text-transform:uppercase;padding:19px 22px;border-radius:10px;text-align:center;margin:22px auto 0;max-width:460px}
+.cta.escuro{background:var(--verde);color:#fff}
+.gar{display:flex;gap:14px;align-items:center;border:1px solid var(--borda);border-radius:12px;padding:18px;margin-top:22px;background:#fff}
+.gar .s{flex:0 0 48px;width:48px;height:48px;border:2px solid var(--ouro);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ouro);font-family:Georgia,serif;font-weight:700;font-size:19px}
+.gar p{margin:0;font-size:16.5px}
+.faq dt{font-weight:800;color:var(--verde);margin-top:20px;font-size:18px}
+.faq dd{margin-left:0;font-size:17px;color:#46534f}
+.rod{background:var(--carvao);color:#8d938f;padding:34px 0;font-size:13.5px;line-height:1.6}
+.rod b{color:#c9c6bd}
+@media(max-width:620px){
+ body{font-size:17px}
+ .hero h1{font-size:31px}.hero .sub{font-size:18px}
+ h2{font-size:25px}.faixa p{font-size:21px}
+ .duas{grid-template-columns:1fr;gap:22px}
+ .autor{flex-direction:column}.autor img{width:120px;flex:none}
+ .oferta .pr{font-size:42px}
+ .sec{padding:38px 0}
+}
+
+.passo{background:#fff;border:1px solid var(--borda);border-left:4px solid var(--ouro);padding:22px 24px;margin:18px 0;border-radius:3px}
+.passo h3{color:var(--verde);font-size:21px;margin-bottom:8px}
+.cta2{display:inline-block;background:var(--verde);color:#fff;text-decoration:none;padding:17px 30px;border-radius:3px;font-weight:800;font-size:17px;margin:6px 10px 6px 0}
+.cta2.ouro{background:var(--ouro)}
+.mini{font-size:15px;color:#5a6b66}
+</style>
+</head>
+<body>
+<div class="topo">DR. JOS&Eacute; M COUTO &nbsp;&middot;&nbsp; CRM-SP 209089 &nbsp;&middot;&nbsp; <b>INSTITUTO COUTO DE MEDICINA AVAN&Ccedil;ADA</b></div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Obrigado pela confian&ccedil;a</div>
+    <h1>Seu material j&aacute; est&aacute; a caminho do seu e-mail.</h1>
+    <p class="sub">Chega em alguns minutos, com o link de acesso. Se n&atilde;o encontrar, confira a caixa de promo&ccedil;&otilde;es ou o spam antes de nos chamar.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Como <span class="g">aproveitar</span> o que voc&ecirc; acabou de receber</h2>
+    <div class="passo">
+      <h3>Leia com uma caneta do lado</h3>
+      <p>Material deste tipo serve para ser marcado. O que voc&ecirc; grifar hoje vira pergunta na pr&oacute;xima consulta, e pergunta boa muda o rumo de uma avalia&ccedil;&atilde;o.</p>
+    </div>
+    <div class="passo">
+      <h3>Preencha antes de guardar</h3>
+      <p>As partes para preencher s&oacute; funcionam se forem preenchidas. Reserve vinte minutos esta semana, n&atilde;o deixe para a v&eacute;spera.</p>
+    </div>
+    <div class="passo">
+      <h3>Leve impresso</h3>
+      <p>Papel na m&atilde;o conversa melhor que celular na consulta. Imprima e leve.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2>Se voc&ecirc; quiser ir <span class="g">al&eacute;m do material</span></h2>
+    <p>O material explica o que d&aacute; para explicar a todo mundo. O que ele n&atilde;o faz, de prop&oacute;sito, &eacute; olhar o seu caso: isso &eacute; consulta, e consulta &eacute; com m&eacute;dico.</p>
+    <p>Na <b>consulta m&eacute;dica integrativa</b> com o Dr. Couto a sua hist&oacute;ria, os seus exames e os seus objetivos s&atilde;o avaliados em conjunto, e a conduta sai de l&aacute; escrita. &Eacute; atendimento particular, presencial em S&atilde;o Jos&eacute; dos Campos ou por v&iacute;deo para qualquer lugar do Brasil.</p>
+    <p style="margin-top:26px">
+      <a class="cta2" href="https://wa.me/5512991843887?text=Acabei%20de%20comprar%20um%20material%20do%20Dr.%20Couto%20e%20quero%20entender%20a%20consulta">Falar com o Instituto no WhatsApp</a>
+      <a class="cta2 ouro" href="https://institutocouto.com.br/consultamedicaintegrativa/">Ver como funciona a consulta</a>
+    </p>
+    <p class="mini" style="margin-top:22px">Sem pressa e sem compromisso. Se o momento n&atilde;o for agora, o material continua seu.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Mais materiais do <span class="g">mesmo acervo</span></h2>
+    <p>S&atilde;o quinze guias, um para cada pergunta que mais aparece no consult&oacute;rio.</p>
+    <p style="margin-top:18px"><a class="cta2" href="https://institutocouto.com.br/materiais/">Ver todos os materiais</a></p>
+  </div>
+</section>
+
+<footer class="rod">
+  <div class="wrap">
+    <p><b>Instituto Couto de Medicina Avan&ccedil;ada</b> &middot; Dr. Jos&eacute; M Couto &middot; CRM-SP 209089</p>
+    <p>Av. S&atilde;o Jo&atilde;o, 2375, sala 902, Ed. Helbor Offices, Jardim das Colinas, S&atilde;o Jos&eacute; dos Campos, SP</p>
+    <p>Material educativo escrito por m&eacute;dico. N&atilde;o substitui consulta, n&atilde;o &eacute; tratamento, n&atilde;o indica medica&ccedil;&atilde;o, dose ou conduta individual.</p>
+  </div>
+</footer>
+</body>
+</html>
